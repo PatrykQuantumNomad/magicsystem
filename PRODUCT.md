@@ -39,7 +39,7 @@ Engagements happen inside the client's environment: their repos, CI/CD, cloud, d
 
 - Static site only; no forms backend. Contact is via email link.
 - Published rates (confirmed 2026-11-08, CAD): hourly CAD $350/hour with a 20-hour minimum; monthly retainer quoted per mission (no published figure; the earlier "from USD $20,000/month" was dropped as sticker shock). Quote in CAD. Basis: notes/research/ai-fde-compensation-and-rates.md (local, gitignored). Do not publish other prices.
-- Availability (confirmed 2026-11-08): part-time, up to 15 hours a week, alongside a full-time role. Copy must not imply full-time or on-site-every-day engagement.
+- Availability (confirmed 2026-11-08, wording revised 2026-11-14): state only the limit, up to 15 hours a week. Do not call the engagement "part-time" (reads as half-effort) and do not mention another job or a full-time role. Copy must not promise more than 15 h/week or on-site-every-day presence.
 - LinkedIn URL is unconfirmed — do not link it until provided.
 
 ## Brand Commitments
