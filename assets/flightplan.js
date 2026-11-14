@@ -58,8 +58,18 @@
     root.style.setProperty('--progress', progress.toFixed(4));
   };
 
+  // Designation patch: the two figures meet once the mark is well into view.
+  const patch = document.querySelector('.patch');
+  let armed = false;
+  if (patch && !matchMedia('(prefers-reduced-motion: reduce)').matches && patch.getBoundingClientRect().top > innerHeight * 0.8) {
+    patch.classList.add('is-armed'); armed = true;
+  }
+  const meet = () => {
+    if (armed && patch.getBoundingClientRect().top < innerHeight * 0.7) { patch.classList.remove('is-armed'); armed = false; }
+  };
+
   const all = () => { placeTrack(); update(); };
-  addEventListener('scroll', update, { passive: true });
+  addEventListener('scroll', () => { update(); meet(); }, { passive: true });
   addEventListener('resize', all);
   if (document.fonts) document.fonts.ready.then(all);
   all();

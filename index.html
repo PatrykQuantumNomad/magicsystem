@@ -46,7 +46,7 @@
 
   <header class="sheet-head">
     <a class="mark" href="/" aria-label="Magic System, home">
-      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 28 L9 13 L20 22 L31 13 L31 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="22" r="2.6" fill="currentColor"/></svg>
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="11" cy="11" r="2.6"/><circle cx="29" cy="11" r="2.6"/><rect x="17.2" y="21.4" width="5.6" height="4" rx="2"/></g><path d="M11 30V15.5l7.6 7.7M29 30V15.5l-7.6 7.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Magic System</span>
     </a>
     <p class="doc-id label">Flight plan · MSN-001 · AI forward deployed engineering</p>
@@ -208,6 +208,35 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- DESIGNATION: the name and the mark -->
+    <section id="designation" class="designation" aria-labelledby="designation-h">
+      <svg class="patch" viewBox="0 0 200 200" role="img" aria-label="The Magic System mark: two figures meeting in the middle to shake hands">
+        <defs>
+          <path id="patch-top" d="M19 100a81 81 0 0 1 162 0"/>
+          <path id="patch-bottom" d="M10.5 100a89.5 89.5 0 0 0 179 0"/>
+        </defs>
+        <circle class="patch-edge" cx="100" cy="100" r="98"/>
+        <circle class="patch-inner" cx="100" cy="100" r="73"/>
+        <circle class="patch-ticks" cx="100" cy="100" r="67"/>
+        <g aria-hidden="true">
+          <text class="patch-name"><textPath href="#patch-top" startOffset="50%" text-anchor="middle">Magic System</textPath></text>
+          <text><textPath href="#patch-bottom" startOffset="50%" text-anchor="middle">AI forward deployed engineering</textPath></text>
+          <circle class="patch-dot" cx="14.5" cy="100" r="1.8"/><circle class="patch-dot" cx="185.5" cy="100" r="1.8"/>
+        </g>
+        <g transform="translate(48 49) scale(2.6)">
+          <g class="fig fig-l"><circle cx="11" cy="11" r="2.6"/><path d="M11 30V15.5l7.6 7.7"/></g>
+          <g class="fig fig-r"><circle cx="29" cy="11" r="2.6"/><path d="M29 30V15.5l-7.6 7.7"/></g>
+          <rect class="clasp" x="17.2" y="21.4" width="5.6" height="4" rx="2"/>
+        </g>
+      </svg>
+      <div class="designation-copy">
+        <h2 id="designation-h">“Any sufficiently advanced technology is indistinguishable from magic.”</h2>
+        <p class="designation-cite label">Arthur C. Clarke · Third law</p>
+        <p class="designation-note">That’s the name. To the people using it, good AI should feel like magic. To the team running it, it should be nothing of the sort: a system, with evals, gates, runbooks and an owner.</p>
+        <p class="designation-note">The mark is two people meeting in the middle: the engineer who deploys forward, and the team who keeps flying it.</p>
+      </div>
     </section>
 
     <!-- CREW -->

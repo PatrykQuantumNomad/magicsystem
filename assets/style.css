@@ -226,6 +226,28 @@ main > section [class$="-head"] p { color: var(--ink-2); font-size: var(--fs-int
 .factory li:not(:last-child)::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 1px; background: var(--ink); }
 .factory li:last-child { font-weight: 800; }
 
+/* ---------- Designation (name + mark) ---------- */
+.designation { display: grid; grid-template-columns: clamp(220px, 24vw, 320px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.patch { width: 100%; height: auto; display: block; color: var(--ink); overflow: visible; }
+.patch-edge { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
+.patch-inner { fill: none; stroke: var(--ink); stroke-width: 1; }
+.patch-ticks { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-dasharray: 1 6.016; opacity: .45; }
+.patch text { font-family: var(--sans); font-variation-settings: "wdth" 75; font-weight: 650; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+.patch .patch-name { font-weight: 800; font-size: 13px; letter-spacing: .32em; }
+.patch-dot { fill: var(--ink); }
+.patch .fig circle, .patch .clasp { fill: currentColor; }
+.patch .fig path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.patch .fig { transition: transform 1.2s var(--ease); }
+.patch .clasp { transform-box: fill-box; transform-origin: center; transition: opacity .5s var(--ease) .6s, transform .7s var(--ease) .6s; }
+.patch.is-armed .fig-l { transform: translateX(-4.5px); }
+.patch.is-armed .fig-r { transform: translateX(4.5px); }
+.patch.is-armed .clasp { opacity: 0; transform: scale(.3); }
+.designation h2 { font-size: clamp(30px, 3.8vw, 50px) !important; font-variation-settings: "wdth" 84 !important; line-height: 1.02; letter-spacing: -.025em; max-width: 20ch; text-indent: -.42em; }
+.designation-cite { margin-top: 18px; color: var(--ink-2); }
+.designation-note { margin-top: 22px; font-size: var(--fs-intro); color: var(--ink-2); max-width: 52ch; }
+.designation-cite + .designation-note { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.designation-note + .designation-note { margin-top: 12px; }
+
 /* ---------- Crew ---------- */
 .crew { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
 .crew-record { background: var(--sheet); border: 1px solid var(--rule-strong); padding: 0 0 8px; }
@@ -289,6 +311,7 @@ main > section [class$="-head"] p { color: var(--ink-2); font-size: var(--fs-int
   .doc-id { display: none; }
   .sheet-head { grid-template-columns: auto auto; justify-content: space-between; }
   .objective, .role, .crew, .budget { grid-template-columns: minmax(0, 1fr); }
+  .designation { grid-template-columns: 200px minmax(0, 1fr); }
   .objective { min-height: 0; align-items: start; }
   .params { max-width: 640px; }
 }
@@ -311,6 +334,8 @@ main > section [class$="-head"] p { color: var(--ink-2); font-size: var(--fs-int
   .rail-cursor { width: 100%; height: 3px; transform-origin: left; transform: scaleX(var(--progress, 0)); }
   .sheet-head nav a:not(.go) { display: none; }
   .entries { columns: 1; }
+  .designation { grid-template-columns: minmax(0, 1fr); }
+  .patch { width: 200px; }
   .phase { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; }
   .phase-met { grid-column: 1; font-size: 30px; }
   .phase-body { grid-column: 1 / -1; grid-row: 2; }

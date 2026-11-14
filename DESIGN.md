@@ -55,6 +55,13 @@ typography:
     lineHeight: 1
     letterSpacing: "-0.03em"
     fontVariation: "\"wdth\" 82"
+  quote:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(30px, 3.8vw, 50px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
+    fontVariation: "\"wdth\" 84"
   price:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(36px, 4vw, 52px)"
@@ -175,6 +182,7 @@ One variable family, Archivo, carries the whole hierarchy by moving along both w
 - Signal orange reserved for go, now and focus; yellow reserved for sheet tabs and selection.
 - Archivo across widths (70 to 112) for all hierarchy; Courier Prime for mission time and record entries only.
 - Square corners; the only softening is 3px on controls and stamps.
+- The handshake M: two figures whose arms meet at a clasp in the middle, read as both the letter and the engagement (engineer and team).
 
 ## Colors
 
@@ -221,6 +229,7 @@ A cool, near-neutral paper-and-ink palette with one deep slate field, one signal
 - **Title** (800, clamp 24px to 32px, width 95): phase names on the plan; manifest item names run at 22px, width 90.
 - **Statement** (500, clamp 20px to 26px, 1.4): the crew note, a short first-person statement capped at 30ch.
 - **Item** (800, 22px, width 90): manifest item names.
+- **Quote** (800, clamp 30px to 50px, 1.02, width 84): the one quotation on the page, Clarke's third law on the designation band, set as its section heading with hanging opening punctuation (text-indent -0.42em) and capped at 20ch. Attribution beneath in Label style.
 - **Price** (850, clamp 36px to 52px, width 80, tabular figures): published rates on the Mission budget sheet. The unit ("/ hour", "/ month") and "from" sit beside it in Intro size, `ink-muted`, at normal width.
 - **Body** (400, 17px, 1.55): all reading copy and sheet values. **Intro** (19px) sets section intros in `ink-muted`, capped at 60ch, and the wordmark size; **Small** (15px) sets nav links, poll cells, log descriptions, channel links and the Verified-by column; the lede runs at clamp 18px to 21px, capped at 54ch; phase copy caps at 62ch.
 - **Label** (650, 12.5px, 0.07em, uppercase, width 75, tabular figures): column heads, parameter keys, sheet headers and footers, log entry kinds, factory stages, and the document ID in the header.
@@ -291,6 +300,11 @@ The sheet, a document clipped onto the page.
 - **Header:** wordmark (circle-M mark plus Archivo 800 at width 112) on the left, document ID in Label style in the middle, then text links (15px, 500, `ink-muted`; ink and underlined on hover) ending in the compact GO. A 1px ink rule closes the header. Below 860px only the wordmark and GO remain.
 - **Rail:** Courier Prime phase list with bold phase codes. Each entry has a 7px dot on a hairline: completed phases turn ink (dot and line), the current phase gets a signal-orange dot, upcoming phases stay `ink-muted` with hollow dots. A 3px signal-orange cursor grows from the first dot to the last as the reader moves through the plan.
 
+### Mark and mission patch
+The mark is a handshake M: a 1.5px ring around two figures (2.6-unit heads, stems from shoulder to foot) whose arms run down to a single rounded clasp at the centre. In the header it is `currentColor` at 34px; the favicon is paper figures on a slate tile with a `signal` clasp (the only orange in the mark, because the handshake is the go).
+- **Mission patch** (designation band, 200px to 320px): the same figure scaled inside a lettered ring. `sheet` disc, 1.5px ink edge, 1px inner ring, a 60-tick graduation ring at 45% `ink-muted`, "Magic System" on the top arc (13px, 800, 0.32em) and "AI forward deployed engineering" reading left to right on the bottom arc (11px, 650, 0.14em), split by two ink dots at 3 and 9 o'clock. Paper-flat: no shadow.
+- **Meeting moment:** when the patch is below the fold on load, the figures start 4.5 units apart with the clasp hidden; once the patch passes 70% of the viewport they slide together (1.2s, system ease) and the clasp lands 0.6s later. Already in view, or reduced motion, it simply renders met.
+
 ### Flight log entries
 Ruled link rows: a Label-style kind in an 88px column, an 18px bold name, a 15px `ink-muted` description. On hover the row takes the `sheet` wash and the text slides 8px right, with the name underlined.
 
@@ -306,6 +320,7 @@ A three-part row on slate: a large Courier Prime phase marker (`slate-muted`, wh
 - **Do** use Courier Prime for mission time, phase codes, gate conditions and statuses, and nothing else.
 - **Do** run slate fields full-bleed with content re-centred on the 1240px column, and use translucent `slate-muted` rules on slate.
 - **Do** honour `prefers-reduced-motion`: the system turns off smooth scroll, transitions and the stamp animation entirely.
+- **Do** keep the patch's meeting moment as the page's second and last authored motion, after the MET rail; no other section animates on entry.
 - **Do** keep motion on the system ease (`cubic-bezier(.16, 1, .3, 1)`), 0.2s for controls, 0.3s for the rail, 0.35s to 0.5s for stamps.
 
 ### Don't:
