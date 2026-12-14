@@ -1,14 +1,18 @@
 import { CreateMLCEngine, prebuiltAppConfig } from "./vendor/webllm.js";
-import { instructions, schema, decode } from "./prompt.js";
-const model = "Qwen3-4B-q4f16_1-MLC";
+import {
+  compactPrompt,
+  describe,
+  compactSchema,
+  layout,
+} from "./prompt.js?v=lfm1";
+import { model, base, library, download } from "./download.js";
 const record = prebuiltAppConfig.model_list.find((m) => m.model_id === model);
 const appConfig = {
   model_list: [
     {
       ...record,
-      model:
-        record.model + "/resolve/a5c9fab855e3ccbdfed2e7e69683d75f30332161/",
-      model_lib: new URL("./vendor/qwen.wasm", import.meta.url).href,
+      model: base,
+      model_lib: library,
     },
   ],
 };
@@ -16,13 +20,27 @@ let engine;
 self.onmessage = async ({ data }) => {
   try {
     if (data.type === "load") {
+      await download((loaded, total) =>
+        postMessage({
+          type: "progress",
+          value: loaded / total,
+          detail: "Downloading AI files",
+          loaded,
+          total,
+        }),
+      );
+      postMessage({ type: "progress", detail: "Preparing GPU…" });
       engine = await CreateMLCEngine(model, {
         appConfig,
         initProgressCallback: (report) =>
           postMessage({
             type: "progress",
             value: report.progress,
-            detail: report.text,
+            detail: report.text.startsWith("Fetching")
+              ? "Downloading weights"
+              : report.text.startsWith("Loading model")
+                ? "Loading from cache"
+                : "Starting GPU",
           }),
       });
       postMessage({ type: "ready" });
@@ -30,21 +48,23 @@ self.onmessage = async ({ data }) => {
     else {
       const completion = await engine.chat.completions.create({
         messages: [
-          { role: "system", content: instructions },
-          { role: "user", content: data.prompt },
+          { role: "system", content: compactPrompt },
+          { role: "user", content: describe(data.prompt) },
         ],
         temperature: 0.32,
         max_tokens: 1200,
-        extra_body: { enable_thinking: false },
         response_format: {
           type: "json_object",
-          schema: JSON.stringify(schema),
+          schema: JSON.stringify(compactSchema),
         },
       });
       postMessage({
         type: "result",
         id: data.id,
-        parts: decode(completion.choices[0].message.content),
+        parts: layout(
+          JSON.parse(completion.choices[0].message.content).parts,
+          data.prompt,
+        ),
       });
     }
   } catch (e) {

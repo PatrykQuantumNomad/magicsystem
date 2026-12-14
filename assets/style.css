@@ -731,3 +731,41 @@ output {
 #dismiss:hover {
   color: #b93800;
 }
+#boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  gap: 15px;
+  text-align: center;
+  font:
+    12px Mono,
+    monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#boot progress,
+#setup progress {
+  accent-color: #ed4c09;
+  height: 8px;
+  width: 100%;
+}
+#boot progress {
+  min-width: 190px;
+}
+#cancel-load {
+  font-size: 15px;
+  display: block;
+  margin-top: 20px;
+  font-weight: 620;
+}
+#cancel-load[hidden] {
+  display: none;
+}
+#cancel-load:hover {
+  color: #b93800;
+}
+#explain {
+  font-variant-numeric: tabular-nums;
+}

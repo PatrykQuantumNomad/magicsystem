@@ -29,8 +29,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#efefeb" />
-    <link rel="stylesheet" href="assets/style.css" />
-    <script type="module" src="assets/site.js"></script>
+    <link rel="stylesheet" href="assets/style.css?v=lfm1" />
+    <script type="module" src="assets/site.js?v=lfm1"></script>
   </head>
   <body>
     <header>
@@ -46,9 +46,13 @@
       >
     </header>
     <main>
-      <div id="stage" aria-hidden="true">
+      <div id="stage">
+        <div id="boot" role="status">
+          <span>Loading 3D studio…</span
+          ><progress max="3" aria-label="Loading site assets"></progress>
+        </div>
         <div class="shadow"></div>
-        <canvas></canvas>
+        <canvas aria-hidden="true"></canvas>
       </div>
       <section id="intro">
         <div class="copy">
@@ -287,6 +291,7 @@
       <p id="explain" role="status"></p>
       <progress hidden max="1" aria-label="Loading AI model"></progress>
       <button class="button" id="enable"></button>
+      <button id="cancel-load" hidden>Cancel download</button>
       <button id="presets">Try presets without AI</button>
     </dialog>
   </body>

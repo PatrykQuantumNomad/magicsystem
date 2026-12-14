@@ -1,4 +1,5 @@
-import { detect, loadNative, loadGPU, previewBackend } from "./ai.js";
+import { missing, bytes } from "./download.js";
+import { detect, loadNative, loadGPU, previewBackend } from "./ai.js?v=lfm1";
 import { score } from "./score.js";
 import { validate } from "./geometry.js";
 const $ = (s) => document.querySelector(s),
@@ -43,9 +44,21 @@ addEventListener("resize", update);
 update();
 $("#all").onclick = () => $("dialog").showModal();
 $("#close").onclick = () => $("dialog").close();
-import("./machine.js")
-  .then((m) => m.start($("canvas"), () => progress))
+const boot = $("#boot");
+function assetReady(asset) {
+  const meter = boot.querySelector("progress");
+  meter.value += 1;
+  boot.querySelector("span").textContent =
+    meter.value === 3
+      ? "Assembling sculpture…"
+      : "Loading 3D assets · " + meter.value + " of 3";
+  return asset;
+}
+import("./machine.js?v=lfm1")
+  .then(assetReady)
+  .then((m) => m.start($("canvas"), () => progress, assetReady))
   .then((sculpt) => {
+    boot.remove();
     const form = $("#experiment"),
       input = $("input"),
       open = $("#imagine"),
@@ -53,7 +66,8 @@ import("./machine.js")
     const setup = $("#setup"),
       enable = $("#enable"),
       info = $("#explain"),
-      bar = $("progress");
+      bar = $("#setup progress"),
+      cancelLoad = $("#cancel-load");
     const output = $("output"),
       ideas = [...document.querySelectorAll(".ideas button")];
     let request,
@@ -93,21 +107,36 @@ import("./machine.js")
           "On-device AI is unavailable here. You can still animate four scenes or turn your words into particles.";
         return;
       }
-      const gpu = mode === "gpu";
-      info.textContent =
-        (failed ? "The model couldn’t start. " : "") +
-        (gpu
-          ? "Qwen runs on your GPU. Its first download is about 2.3 GB from Hugging Face. Your browser can cache it for later. Prompts stay on this device."
-          : mode === "available"
-            ? "Use your browser’s built-in AI. Your prompts stay on this device."
-            : "Your browser needs to download its built-in AI model. This may use several GB. Prompts stay on this device.");
-      enable.textContent = retry
-        ? "Retry Qwen"
-        : gpu
-          ? "Load Qwen · 2.3 GB"
-          : mode === "available"
-            ? "Use built-in AI"
-            : "Load browser AI";
+      if (mode === "gpu") {
+        const remaining = await missing()
+          .then(bytes)
+          .catch(() => null);
+        if (!setup.open) return;
+        const cached = remaining === 0;
+        const amount =
+          remaining === null || remaining > 210000000
+            ? "about 217 MB"
+            : Math.ceil(remaining / 1e6) + " MB of model files remaining";
+        info.textContent =
+          (failed ? "The model couldn’t start. " : "") +
+          (cached
+            ? "LFM2.5 is cached. Load it on your GPU to create a sculpture."
+            : "LFM2.5 runs on your GPU. " +
+              (remaining === null || remaining > 210000000
+                ? "First download is " + amount + "."
+                : amount + ".") +
+              " Your browser can reuse saved files.") +
+          " Prompts stay on this device.";
+        enable.textContent = retry
+          ? "Retry setup"
+          : cached
+            ? "Load saved model"
+            : "Download AI model";
+      } else {
+        info.textContent =
+          "Use your browser’s installed AI. Your prompts stay on this device.";
+        enable.textContent = "Use built-in AI";
+      }
       enable.hidden = false;
     }
     open.hidden = false;
@@ -123,8 +152,13 @@ import("./machine.js")
     function stopLoading() {
       loading?.abort();
       loading = null;
+      cancelLoad.hidden = true;
       document.body.classList.remove("loading-model");
     }
+    cancelLoad.onclick = () => {
+      stopLoading();
+      offer();
+    };
     $("#dismiss").onclick = () => setup.close();
     setup.onclose = stopLoading;
     $("#presets").onclick = () => {
@@ -134,6 +168,8 @@ import("./machine.js")
     enable.onclick = async () => {
       const job = (loading = new AbortController());
       enable.hidden = true;
+      cancelLoad.hidden = false;
+      cancelLoad.textContent = "Cancel setup";
       bar.hidden = false;
       bar.removeAttribute("value");
       document.body.classList.add("loading-model");
@@ -142,21 +178,35 @@ import("./machine.js")
       try {
         const run = await (gpu ? loadGPU : loadNative)(
           AbortSignal.any([job.signal, AbortSignal.timeout(900000)]),
-          (value, stage = "Loading model") => {
+          (value, stage = "Loading model", loaded, total) => {
             if (job.signal.aborted) return;
+            cancelLoad.textContent = total ? "Cancel download" : "Cancel setup";
+            if (!Number.isFinite(value)) {
+              bar.removeAttribute("value");
+              info.textContent = stage;
+              return;
+            }
             bar.value = value;
+            const amount = total
+              ? " · " +
+                (loaded / 1e6).toFixed(1) +
+                " / " +
+                (total / 1e6).toFixed(1) +
+                " MB"
+              : "";
             info.textContent =
-              value >= 1
-                ? "Starting the model…"
-                : stage + " · " + Math.floor(value * 100) + "%";
+              stage + " · " + Math.floor(value * 100) + "%" + amount;
           },
         );
         if (job.signal.aborted || !setup.open) return;
         generate = run;
-        source = gpu ? "Qwen · WebGPU" : "Browser AI";
+        source = gpu ? "LFM2.5 · WebGPU" : "Browser AI";
         enter(true);
       } catch {
-        if (!job.signal.aborted && setup.open) offer(true);
+        if (!job.signal.aborted && setup.open) {
+          cancelLoad.hidden = true;
+          offer(true);
+        }
       } finally {
         if (loading === job) {
           loading = null;
@@ -249,6 +299,7 @@ import("./machine.js")
     };
   })
   .catch((e) => {
+    boot.remove();
     console.warn(e);
     $("canvas").hidden = true;
     $("canvas").style.display = "none";

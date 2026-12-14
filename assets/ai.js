@@ -1,20 +1,22 @@
-import { instructions, schema, decode } from "./prompt.js";
+import { instructions, schema, decode } from "./prompt.js?v=lfm1";
 
+const language = { expectedOutputs: [{ type: "text", languages: ["en"] }] };
 const nativeOptions = {
+  ...language,
   initialPrompts: [{ role: "system", content: instructions }],
 };
 
 export async function detect(skipNative = false) {
   if (!skipNative && globalThis.LanguageModel) {
     try {
-      const state = await LanguageModel.availability();
-      if (["available", "downloadable", "downloading"].includes(state))
-        return state;
+      const state = await LanguageModel.availability(language);
+      if (state === "available") return state;
     } catch {}
   }
   try {
     const gpu = await navigator.gpu?.requestAdapter();
     if (
+      globalThis.caches &&
       gpu?.features.has("shader-f16") &&
       gpu.limits.maxStorageBufferBindingSize >= 268435456
     )
@@ -44,7 +46,8 @@ export async function loadNative(signal, progress) {
 }
 
 export async function loadGPU(signal, progress) {
-  const worker = new Worker(new URL("./inference.js", import.meta.url), {
+  progress(null, "Loading AI engine…");
+  const worker = new Worker(new URL("./inference.js?v=lfm1", import.meta.url), {
     type: "module",
   });
   let n = 0;
@@ -68,12 +71,7 @@ export async function loadGPU(signal, progress) {
       }
       function receive({ data: msg }) {
         if (msg.type === "progress") {
-          progress(
-            msg.value,
-            msg.detail.startsWith("Fetching")
-              ? "Downloading weights"
-              : "Loading model",
-          );
+          progress(msg.value, msg.detail, msg.loaded, msg.total);
           return;
         }
         if (msg.id !== undefined && msg.id !== id) return;

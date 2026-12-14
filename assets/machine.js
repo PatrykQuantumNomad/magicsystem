@@ -34,7 +34,7 @@ function studio(renderer) {
   gen.dispose();
   return map;
 }
-export async function start(canvas, getProgress) {
+export async function start(canvas, getProgress, assetReady) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -133,8 +133,12 @@ export async function start(canvas, getProgress) {
     return x * x * (3 - 2 * x);
   };
   const [obj, part] = await Promise.all([
-    fetch(new URL("./vendor/face.obj", import.meta.url)).then((r) => r.text()),
-    new T.GLTFLoader().loadAsync(new URL("./ring.glb", import.meta.url).href),
+    fetch(new URL("./vendor/face.obj", import.meta.url))
+      .then((r) => r.text())
+      .then(assetReady),
+    new T.GLTFLoader()
+      .loadAsync(new URL("./ring.glb", import.meta.url).href)
+      .then(assetReady),
   ]);
   // Break the canonical mesh into individual porcelain scales, with dark seams beneath.
   const vertices = [],
