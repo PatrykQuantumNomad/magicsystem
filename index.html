@@ -1,333 +1,293 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magic System — Patryk Golabek, AI Forward Deployed Engineer</title>
-  <meta name="description" content="Patryk Golabek is an AI Forward Deployed Engineer. He embeds with your team, works inside your repos, data and cloud, and ships agents, RAG, evals and AI software factories into production.">
-  <link rel="canonical" href="https://magicsystem.ai/">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://magicsystem.ai/">
-  <meta property="og:title" content="Magic System — AI Forward Deployed Engineer">
-  <meta property="og:description" content="One senior engineer, forward deployed with your team until your AI is in production.">
-  <meta property="og:image" content="https://magicsystem.ai/assets/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Magic System flight plan: One engineer, forward deployed, until your AI is in production. Patryk Golabek, AI Forward Deployed Engineer.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FFFFFF">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=2026111403">
-  <script src="/assets/flightplan.js?v=2026111403" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Mission-elapsed-time rail: fixed on desktop, top strip on mobile -->
-  <aside class="rail" aria-label="Mission timeline">
-    <div class="rail-clock">
-      <span class="type">MET</span>
-      <output class="type met" id="met" aria-live="off">T+00:00:00</output>
-    </div>
-    <ol class="rail-phases type">
-      <li data-phase="brief"><a href="#plan-brief"><b>T−1</b> Brief</a></li>
-      <li data-phase="embed"><a href="#plan-embed"><b>T+0</b> Embed</a></li>
-      <li data-phase="slice"><a href="#plan-slice"><b>T+1</b> First slice</a></li>
-      <li data-phase="burns"><a href="#plan-burns"><b>T+n</b> Burns</a></li>
-      <li data-phase="handoff"><a href="#plan-handoff"><b>EOM</b> Handoff</a></li>
-    </ol>
-    <div class="rail-track" aria-hidden="true"><i class="rail-cursor"></i></div>
-  </aside>
-
-  <header class="sheet-head">
-    <a class="mark" href="/" aria-label="Magic System, home">
-      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="11" cy="11" r="2.6"/><circle cx="29" cy="11" r="2.6"/><rect x="17.2" y="21.4" width="5.6" height="4" rx="2"/></g><path d="M11 30V15.5l7.6 7.7M29 30V15.5l-7.6 7.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Magic System</span>
-    </a>
-    <p class="doc-id label">Flight plan · MSN-001 · AI forward deployed engineering</p>
-    <nav aria-label="Primary">
-      <a href="#role">The role</a>
-      <a href="#plan">Flight plan</a>
-      <a href="#payload">Payload</a>
-      <a href="#crew">Crew</a>
-      <a href="#budget">Rates</a>
-      <a class="go go-sm" href="#go">GO</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- OBJECTIVE -->
-    <section class="objective" aria-labelledby="objective-h">
-      <div class="objective-copy">
-        <h1 id="objective-h">One engineer, forward deployed, until your AI is <span class="goal">in&nbsp;production.</span></h1>
-        <p class="lede">I’m Patryk Golabek, an <strong>AI Forward Deployed Engineer</strong>. I embed with your team, work inside your repos, data and cloud, and ship the agents, retrieval, evals and AI software factories your people run after I leave.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magic System — Patryk Golabek, AI Forward Deployed Engineer</title>
+    <meta
+      name="description"
+      content="Patryk Golabek is an AI Forward Deployed Engineer. He embeds with your team, works inside your repos, data and cloud, and ships agents, RAG, evals and AI software factories into production."
+    />
+    <link rel="canonical" href="https://magicsystem.ai/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://magicsystem.ai/" />
+    <meta
+      property="og:title"
+      content="Magic System — AI Forward Deployed Engineer"
+    />
+    <meta
+      property="og:description"
+      content="One senior engineer, forward deployed with your team until your AI is in production."
+    />
+    <meta property="og:image" content="https://magicsystem.ai/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A porcelain face dissolves into a network of orange signals. Intelligence is magic. Engineering makes it work."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#efefeb" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="module" src="assets/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#intro"
+        ><img src="assets/favicon.svg" alt="" />Magic System</a
+      >
+      <nav>
+        <a href="#work">Work</a><a href="#about">About</a
+        ><a href="#rates">Rates</a>
+      </nav>
+      <a class="contact" href="mailto:pgolabek@gmail.com"
+        >Get in touch <span>↗</span></a
+      >
+    </header>
+    <main>
+      <div id="stage" aria-hidden="true">
+        <div class="shadow"></div>
+        <canvas></canvas>
       </div>
-
-      <div class="objective-side">
-        <div class="actions">
-            <a class="go" href="#go">
-              <span class="go-stamp">GO</span>
-              <span>Start a mission</span>
-            </a>
-            <a class="link-arrow" href="#plan">Read the flight plan
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </a>
+      <section id="intro">
+        <div class="copy">
+          <div class="label"><i></i>AI forward deployed engineering</div>
+          <h1>Intelligence<br />is magic<span>.</span></h1>
+          <p>
+            <strong>Engineering makes it work.</strong><br />I’m Patryk Golabek.
+            I build AI systems inside your team, from prototype to production.
+          </p>
+          <div class="actions">
+            <a class="button" href="#build">Explore <span>↓</span></a>
+            <button id="imagine" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 2Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 2M19 0Q19 5 24 5Q19 6 19 10Q18 6 14 5Q18 5 19 0"
+                  fill="#ff5012"
+                /></svg
+              >Create with AI
+            </button>
           </div>
-      <dl class="params">
-        <div class="params-head label"><span>Mission parameters</span><span>Rev. A</span></div>
-        <div><dt class="label">Crew</dt><dd>1 senior AI FDE — Patryk Golabek</dd></div>
-        <div><dt class="label">Station</dt><dd>Embedded with your team, in your tools and rituals</dd></div>
-        <div><dt class="label">Hours</dt><dd>Up to 15 hours a week</dd></div>
-        <div><dt class="label">Orbit</dt><dd>Your stack: repos, CI/CD, cloud, data platforms</dd></div>
-        <div><dt class="label">Payload</dt><dd>Agents · RAG · evals · AI software factory · LLM platform</dd></div>
-        <div><dt class="label">Success</dt><dd>AI running in production, measured, owned by your team</dd></div>
-        <div><dt class="label">Recovery</dt><dd>Runbooks, dashboards and a team that can fly it</dd></div>
-      </dl>
-      </div>
-    </section>
-
-    <!-- THE ROLE: go / no-go poll -->
-    <section id="role" class="role" aria-labelledby="role-h">
-      <div class="role-head">
-        <h2 id="role-h">Not advice. <span class="w-narrow">Not a proof of concept.</span> Deployment.</h2>
-        <p>The forward deployed engineer role started at Palantir: engineers embedded with the customer, building in the customer’s real environment. A regular developer works on one capability across many customers. A forward deployed engineer works on <em>one customer across many capabilities</em>. I do that for AI.</p>
-      </div>
-
-      <div class="poll" role="table" aria-label="Who does what: consultant, solutions engineer, AI forward deployed engineer">
-        <div class="poll-row poll-cols" role="row">
-          <span role="columnheader" class="label">Poll</span>
-          <span role="columnheader">Consultant</span>
-          <span role="columnheader">Solutions engineer</span>
-          <span role="columnheader" class="poll-you">AI FDE</span>
+          <form hidden id="experiment">
+            <div class="field">
+              <input
+                aria-label="Describe a 3D shape"
+                maxlength="140"
+                placeholder="Enter a word"
+                autocomplete="off"
+                required
+              /><button aria-label="Generate sculpture">→</button
+              ><button type="button" id="reset" aria-label="Close experiment">
+                ×
+              </button>
+            </div>
+            <div class="ideas">
+              <button type="button">Ocean</button
+              ><button type="button">Gravity</button
+              ><button type="button">Life</button
+              ><button type="button">Toronto</button>
+            </div>
+            <output aria-live="polite"
+              >Try a scene above or sculpt your own word.</output
+            >
+          </form>
         </div>
-        <div class="poll-row" role="row">
-          <span role="rowheader">Works in your real environment</span>
-          <span role="cell" class="nogo">No-go</span><span role="cell" class="hold">Sample data</span><span role="cell" class="go-cell">GO</span>
+      </section>
+      <section id="build">
+        <div class="copy">
+          <div class="label"><i></i>Making connections</div>
+          <h2>From data <br />to decisions</h2>
+          <p>
+            Say your team spends hours reading reports. I connect a model to
+            your documents so it can extract the numbers and point to the page
+            each one came from.
+          </p>
+          <p>
+            We test it against real examples, route uncertain results to a
+            person, and track errors after launch.
+          </p>
+          <a class="more" href="#work">See the work ↓</a>
         </div>
-        <div class="poll-row" role="row">
-          <span role="rowheader">Writes production code</span>
-          <span role="cell" class="nogo">No-go</span><span role="cell" class="hold">Rarely</span><span role="cell" class="go-cell">GO</span>
+      </section>
+      <section id="work">
+        <div class="copy">
+          <div class="label"><i></i>Open source &amp; writing</div>
+          <h2>Selected <br />work</h2>
+          <a
+            class="row"
+            href="https://github.com/TranslucentComputing/kubert-assistant-lite"
+            >Kubernetes AI assistant <span>↗</span></a
+          >
+          <a
+            class="row"
+            href="https://github.com/PatrykQuantumNomad/financial-data-extractor"
+            >Financial data extractor <span>↗</span></a
+          >
+          <a class="row" href="https://patrykgolabek.dev/guides/claude-code/"
+            >Claude Code Guide <span>↗</span></a
+          >
+          <button class="more" id="all">View all work ＋</button>
         </div>
-        <div class="poll-row" role="row">
-          <span role="rowheader">Owns the outcome, not the slide</span>
-          <span role="cell" class="hold">Shared</span><span role="cell" class="nogo">No-go</span><span role="cell" class="go-cell">GO</span>
+      </section>
+      <section id="about">
+        <div class="copy">
+          <div class="label"><i></i>Ontario, Canada</div>
+          <h2>Patryk <br />Golabek</h2>
+          <p>
+            I’m an AI Forward Deployed Engineer and former CTO with 17+ years in
+            production engineering. I’ve built Kubernetes clusters since before
+            version 1.0.
+          </p>
+          <p>
+            I maintain over 20 open-source projects, from AI agents to the
+            platforms they run on.
+          </p>
+          <a class="more" href="https://patrykgolabek.dev/about/"
+            >Full background ↗</a
+          >
         </div>
-        <div class="poll-row" role="row">
-          <span role="rowheader">Leaves a team that can run it</span>
-          <span role="cell" class="hold">Report</span><span role="cell" class="nogo">No-go</span><span role="cell" class="go-cell">GO</span>
+      </section>
+      <section id="rates">
+        <div class="copy">
+          <div class="label"><i></i>Rates &amp; availability</div>
+          <h2>Work <br />with me</h2>
+          <p>
+            CAD $350 an hour with a 20-hour minimum. Monthly retainers are
+            quoted per project. I take on up to 15 hours a week.
+          </p>
+          <p>
+            Tell me what’s stuck, what you’re building with, and when you need
+            it running.
+          </p>
+          <a class="button" href="mailto:pgolabek@gmail.com"
+            >pgolabek@gmail.com <span>↗</span></a
+          >
         </div>
+      </section>
+    </main>
+    <footer>
+      <button id="sound" aria-pressed="false">
+        <svg
+          width="25"
+          height="22"
+          viewBox="0 0 25 22"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 9v4m5-8v12m5-16v20m5-14v8m5-6v4" /></svg
+        >Sound off
+      </button>
+      <div class="rail">
+        <b>01</b>
+        <div class="track"><div></div></div>
+        05
       </div>
-    </section>
-
-    <!-- FLIGHT PLAN -->
-    <section id="plan" class="plan" aria-labelledby="plan-h">
-      <div class="plan-head">
-        <h2 id="plan-h">The flight plan</h2>
-        <p>Every engagement flies the same profile. The length of each phase depends on your systems; the gates don’t change. Nothing moves to the next phase without a go/no-go.</p>
+      <div class="arrows">
+        <button aria-label="Previous chapter">←</button
+        ><button aria-label="Next chapter">→</button>
       </div>
-
-      <ol class="phases">
-        <li class="phase" id="plan-brief" data-phase="brief">
-          <p class="phase-met type">T−1</p>
-          <div class="phase-body">
-            <h3>Mission brief</h3>
-            <p>One working session on the real problem, not a pitch. We look at your data, systems and constraints and agree on what “in production” means for you.</p>
-            <p class="phase-gate type">Gate: written objective + success measure</p>
-          </div>
-          <span class="stamp type" aria-label="Status">Planned</span>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close work list">×</button>
+      <h3>All work</h3>
+      <ul>
+        <li>
+          <a href="https://patrykgolabek.dev/guides/claude-code/"
+            ><span class="label entry-kind">Guide</span
+            ><span class="entry-name">Claude Code Guide</span
+            ><span class="entry-desc"
+              >14 chapters on building with agentic coding systems</span
+            ></a
+          >
         </li>
-        <li class="phase" id="plan-embed" data-phase="embed">
-          <p class="phase-met type">T+0</p>
-          <div class="phase-body">
-            <h3>Embed</h3>
-            <p>Access to repos, cloud, data and the people who know them. I sit with your team, join your rituals, and map the system the AI has to live in.</p>
-            <p class="phase-gate type">Gate: dev environment, data access, eval baseline</p>
-          </div>
-          <span class="stamp type" aria-label="Status">Planned</span>
+        <li>
+          <a
+            href="https://github.com/TranslucentComputing/kubert-assistant-lite"
+            ><span class="label entry-kind">Agent</span
+            ><span class="entry-name">kubert-assistant-lite</span
+            ><span class="entry-desc"
+              >Local Kubernetes via kind plus an AI kubectl agent</span
+            ></a
+          >
         </li>
-        <li class="phase" id="plan-slice" data-phase="slice">
-          <p class="phase-met type">T+1</p>
-          <div class="phase-body">
-            <h3>First production slice</h3>
-            <p>A thin end-to-end path running in your infrastructure, on real data, behind your auth, with tracing on. Small, but real, and it proves the route.</p>
-            <p class="phase-gate type">Gate: slice live, observable, evaluated</p>
-          </div>
-          <span class="stamp type" aria-label="Status">Planned</span>
+        <li>
+          <a
+            href="https://github.com/PatrykQuantumNomad/financial-data-extractor"
+            ><span class="label entry-kind">LLM app</span
+            ><span class="entry-name">financial-data-extractor</span
+            ><span class="entry-desc"
+              >LLM-powered PDF parsing for financial statements, FastAPI +
+              Next.js</span
+            ></a
+          >
         </li>
-        <li class="phase" id="plan-burns" data-phase="burns">
-          <p class="phase-met type">T+n</p>
-          <div class="phase-body">
-            <h3>Burns</h3>
-            <p>Short, gated iterations that widen the capability: agents, retrieval, evaluation, model routing, the AI software factory. Each burn ships behind an eval and a regression gate.</p>
-            <p class="phase-gate type">Gate: evals green, cost + latency inside budget</p>
-          </div>
-          <span class="stamp type" aria-label="Status">Planned</span>
+        <li>
+          <a href="https://patrykgolabek.dev/guides/fastapi-production/"
+            ><span class="label entry-kind">Guide</span
+            ><span class="entry-name">FastAPI Production Guide</span
+            ><span class="entry-desc"
+              >13 chapters on production Python services</span
+            ></a
+          >
         </li>
-        <li class="phase" id="plan-handoff" data-phase="handoff">
-          <p class="phase-met type">EOM</p>
-          <div class="phase-body">
-            <h3>Handoff &amp; recovery</h3>
-            <p>Runbooks, dashboards, architecture decisions written down, and your engineers flying it while I’m still in the room. Then I step back.</p>
-            <p class="phase-gate type">Gate: your team operates it without me</p>
-          </div>
-          <span class="stamp type" aria-label="Status">Planned</span>
+        <li>
+          <a href="https://patrykgolabek.dev/ai-landscape/"
+            ><span class="label entry-kind">Explorer</span
+            ><span class="entry-name">AI Landscape Explorer</span
+            ><span class="entry-desc"
+              >A visual map of AI concepts and how they connect</span
+            ></a
+          >
         </li>
-      </ol>
-    </section>
-
-    <!-- PAYLOAD -->
-    <section id="payload" class="payload" aria-labelledby="payload-h">
-      <div class="payload-head">
-        <h2 id="payload-h">Payload manifest</h2>
-        <p>What gets built during the burns. Every item is verified the same way you’d verify any production system: by measurement, not demo.</p>
-      </div>
-
-      <table class="manifest">
-        <thead>
-          <tr><th scope="col" class="label">Item</th><th scope="col" class="label">What it is</th><th scope="col" class="label">Verified by</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Agentic workflows</th><td>Bounded agents with explicit tool contracts, human checkpoints and budgets, so they finish the job instead of looping.</td><td class="verified">Traces, task success rate</td></tr>
-          <tr><th scope="row">Retrieval that cites</th><td>Ingestion, chunking, ranking and grounding fixed end to end; answers point at their sources.</td><td class="verified">Retrieval + answer evals</td></tr>
-          <tr><th scope="row">Evals &amp; regression gates</th><td>Golden datasets, baselines and CI gates, so a prompt or model change can’t quietly make things worse.</td><td class="verified">CI, per change</td></tr>
-          <tr><th scope="row">LLM platform</th><td>Model access, routing, caching and observability on Kubernetes and your cloud, with security review built in.</td><td class="verified">SLOs, cost per call</td></tr>
-          <tr class="manifest-feature">
-            <th scope="row">AI software factory</th>
-            <td>
-              <p>A delivery line where coding agents do the heavy lifting and your engineers own intent and approval. Tickets come in; reviewed pull requests come out.</p>
-              <ol class="factory label" aria-label="Factory stages">
-                <li>Intake</li><li>Context</li><li>Plan</li><li>Build</li><li>Verify</li><li>Review</li><li>Ship</li>
-              </ol>
-            </td>
-            <td class="verified">Cycle time, acceptance, rework</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- DESIGNATION: the name and the mark -->
-    <section id="designation" class="designation" aria-labelledby="designation-h">
-      <svg class="patch" viewBox="0 0 200 200" width="320" height="320" role="img" aria-label="The Magic System mark: two figures meeting in the middle to shake hands">
-        <defs>
-          <path id="patch-top" d="M19 100a81 81 0 0 1 162 0"/>
-          <path id="patch-bottom" d="M10.5 100a89.5 89.5 0 0 0 179 0"/>
-        </defs>
-        <circle class="patch-edge" cx="100" cy="100" r="98" fill="#f5f5f2" stroke="#0d0d0d" stroke-width="1.5"/>
-        <circle class="patch-inner" cx="100" cy="100" r="73" fill="none" stroke="#0d0d0d" stroke-width="1"/>
-        <circle class="patch-ticks" cx="100" cy="100" r="67" fill="none" stroke="#55575a" stroke-width="4" stroke-dasharray="1 6.016" opacity=".45"/>
-        <g aria-hidden="true" fill="#0d0d0d" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="650" letter-spacing="1.5">
-          <text class="patch-name" font-size="13" font-weight="800" letter-spacing="4"><textPath href="#patch-top" startOffset="50%" text-anchor="middle">MAGIC SYSTEM</textPath></text>
-          <text><textPath href="#patch-bottom" startOffset="50%" text-anchor="middle">AI FORWARD DEPLOYED ENGINEERING</textPath></text>
-          <circle class="patch-dot" cx="14.5" cy="100" r="1.8"/><circle class="patch-dot" cx="185.5" cy="100" r="1.8"/>
-        </g>
-        <g transform="translate(48 49) scale(2.6)" fill="#0d0d0d">
-          <g class="fig fig-l"><circle cx="11" cy="11" r="2.6"/><path d="M11 30V15.5l7.6 7.7" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="fig fig-r"><circle cx="29" cy="11" r="2.6"/><path d="M29 30V15.5l-7.6 7.7" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <rect class="clasp" x="17.2" y="21.4" width="5.6" height="4" rx="2"/>
-        </g>
-      </svg>
-      <div class="designation-copy">
-        <h2 id="designation-h">“Any sufficiently advanced technology is indistinguishable from magic.”</h2>
-        <p class="designation-cite label">Arthur C. Clarke · Third law</p>
-        <p class="designation-note">That’s the name. To the people using it, good AI should feel like magic. To the team running it, it should be nothing of the sort: a system, with evals, gates, runbooks and an owner.</p>
-        <p class="designation-note">The mark is two people meeting in the middle: the engineer who deploys forward, and the team who keeps flying it.</p>
-      </div>
-    </section>
-
-    <!-- CREW -->
-    <section id="crew" class="crew" aria-labelledby="crew-h">
-      <div class="crew-record">
-        <div class="record-tab" aria-hidden="true"></div>
-        <h2 id="crew-h">Patryk Golabek</h2>
-        <p class="crew-role">AI Forward Deployed Engineer · Ontario, Canada</p>
-        <dl class="record">
-          <div><dt class="label">Service</dt><dd>17+ years shipping production software</dd></div>
-          <div><dt class="label">Command</dt><dd>Former CTO and co-founder</dd></div>
-          <div><dt class="label">Platform</dt><dd>Building production Kubernetes clusters since before 1.0</dd></div>
-          <div><dt class="label">AI systems</dt><dd>LLM agents, RAG pipelines, LangGraph, Langflow</dd></div>
-          <div><dt class="label">Open source</dt><dd>20+ public repositories</dd></div>
-        </dl>
-        <p class="record-foot label"><span>Crew record</span><span>FDE-01</span></p>
-      </div>
-      <div class="crew-note">
-        <p>AI has to run on something. Most of my career was spent on that something: cloud-native platforms, CI/CD, infrastructure as code, DevSecOps. That’s why the systems I ship survive contact with production.</p>
-        <a class="link-arrow" href="https://patrykgolabek.dev/about/" rel="me">Full background on patrykgolabek.dev
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- FLIGHT LOG / PROOF -->
-    <section id="log" class="log" aria-labelledby="log-h">
-      <div class="log-head">
-        <h2 id="log-h">Flight log</h2>
-        <p>Public work you can inspect today.</p>
-      </div>
-      <ul class="entries">
-        <li><a href="https://patrykgolabek.dev/guides/claude-code/"><span class="label entry-kind">Guide</span><span class="entry-name">Claude Code Guide</span><span class="entry-desc">14 chapters on building with agentic coding systems</span></a></li>
-        <li><a href="https://github.com/TranslucentComputing/kubert-assistant-lite"><span class="label entry-kind">Agent</span><span class="entry-name">kubert-assistant-lite</span><span class="entry-desc">Local Kubernetes via kind plus an AI kubectl agent</span></a></li>
-        <li><a href="https://github.com/PatrykQuantumNomad/financial-data-extractor"><span class="label entry-kind">LLM app</span><span class="entry-name">financial-data-extractor</span><span class="entry-desc">LLM-powered PDF parsing for financial statements, FastAPI + Next.js</span></a></li>
-        <li><a href="https://patrykgolabek.dev/guides/fastapi-production/"><span class="label entry-kind">Guide</span><span class="entry-name">FastAPI Production Guide</span><span class="entry-desc">13 chapters on production Python services</span></a></li>
-        <li><a href="https://patrykgolabek.dev/ai-landscape/"><span class="label entry-kind">Explorer</span><span class="entry-name">AI Landscape Explorer</span><span class="entry-desc">A visual map of AI concepts and how they connect</span></a></li>
-        <li><a href="https://github.com/PatrykQuantumNomad/pincer-ops"><span class="label entry-kind">Platform</span><span class="entry-name">pincer-ops</span><span class="entry-desc">GitOps Kubernetes platform: ArgoCD, Envoy Gateway, Sealed Secrets</span></a></li>
-        <li><a href="https://github.com/PatrykQuantumNomad/kinder"><span class="label entry-kind">Platform</span><span class="entry-name">Kinder</span><span class="entry-desc">kind, extended with MetalLB, Envoy Gateway and Headlamp</span></a></li>
-        <li><a href="https://patrykgolabek.dev/tools/"><span class="label entry-kind">Tools</span><span class="entry-name">Dockerfile, Compose, K8s &amp; GitHub Actions analyzers</span><span class="entry-desc">Client-side validators, e.g. a 52-rule Compose engine</span></a></li>
+        <li>
+          <a href="https://github.com/PatrykQuantumNomad/pincer-ops"
+            ><span class="label entry-kind">Platform</span
+            ><span class="entry-name">pincer-ops</span
+            ><span class="entry-desc"
+              >GitOps Kubernetes platform: ArgoCD, Envoy Gateway, Sealed
+              Secrets</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/PatrykQuantumNomad/kinder"
+            ><span class="label entry-kind">Platform</span
+            ><span class="entry-name">Kinder</span
+            ><span class="entry-desc"
+              >kind, extended with MetalLB, Envoy Gateway and Headlamp</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://patrykgolabek.dev/tools/"
+            ><span class="label entry-kind">Tools</span
+            ><span class="entry-name"
+              >Dockerfile, Compose, K8s &amp; GitHub Actions analyzers</span
+            ><span class="entry-desc"
+              >Client-side validators, e.g. a 52-rule Compose engine</span
+            ></a
+          >
+        </li>
       </ul>
-    </section>
-
-    <!-- BUDGET -->
-    <section id="budget" class="budget" aria-labelledby="budget-h">
-      <div class="budget-head">
-        <h2 id="budget-h">Mission budget</h2>
-        <p>Priced like the senior engineer you would otherwise have to hire, minus the hiring. Capacity is capped at 15 hours a week. Rates are published so we can both skip the discovery call that ends on price.</p>
-      </div>
-      <div class="budget-sheet">
-        <p class="budget-sheet-head label"><span>Rates</span><span>CAD</span></p>
-        <dl class="budget-rows">
-          <div>
-            <dt class="label">Hourly</dt>
-            <dd><span class="price">$350<small>CAD / hour</small></span><span class="terms">20-hour minimum. Architecture reviews, eval audits, unblocking a stuck build.</span></dd>
-          </div>
-          <div>
-            <dt class="label">Monthly</dt>
-            <dd><span class="price">Quoted<small>per mission</small></span><span class="terms">A reserved block of hours each month for the full flight plan, priced after the mission brief.</span></dd>
-          </div>
-          <div>
-            <dt class="label">Availability</dt>
-            <dd><span class="price">15 h<small>/ week, max</small></span><span class="terms">A hard weekly cap. The schedule is agreed in the mission brief.</span></dd>
-          </div>
-        </dl>
-        <p class="budget-sheet-foot label"><span>Scope and gates set in the mission brief</span><span>Quoted in CAD</span></p>
-      </div>
-    </section>
-
-    <!-- GO -->
-    <section id="go" class="close" aria-labelledby="go-h">
-      <h2 id="go-h">Tell me what you’re trying to put into production.</h2>
-      <p class="close-sub">A short note on the problem, your stack and your timeline is enough to call go or no-go.</p>
-      <a class="go go-lg" href="mailto:pgolabek@gmail.com?subject=Magic%20System%20%E2%80%94%20AI%20FDE%20mission">
-        <span class="go-stamp">GO</span>
-        <span>pgolabek@gmail.com</span>
-      </a>
-      <ul class="channels">
-        <li><a href="https://patrykgolabek.dev/" rel="me">patrykgolabek.dev</a></li>
-        <li><a href="https://github.com/PatrykQuantumNomad" rel="me">GitHub</a></li>
-        <li><a href="https://x.com/QuantumMentat" rel="me">X</a></li>
-        <li><a href="https://youtube.com/@QuantumMentat" rel="me">YouTube</a></li>
-        <li><a href="https://translucentcomputing.com/blog/">Writing</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span>Magic System · magicsystem.ai</span>
-    <span>“AI FDE” here means the human role. Not affiliated with Palantir.</span>
-    <span>© <span id="year">2026</span> Patryk Golabek</span>
-  </footer>
-</body>
+      <a href="https://github.com/PatrykQuantumNomad">GitHub ↗</a> ·
+      <a href="https://translucentcomputing.com/blog/">Writing ↗</a> ·
+      <a href="https://youtube.com/@QuantumMentat">YouTube ↗</a> ·
+      <a href="https://x.com/QuantumMentat">X ↗</a>
+    </dialog>
+    <dialog id="setup" aria-labelledby="setup-title">
+      <button id="dismiss" aria-label="Close AI setup">×</button>
+      <div class="label"><i></i>On-device studio</div>
+      <h3 id="setup-title">Create with AI</h3>
+      <p id="explain" role="status"></p>
+      <progress hidden max="1" aria-label="Loading AI model"></progress>
+      <button class="button" id="enable"></button>
+      <button id="presets">Try presets without AI</button>
+    </dialog>
+  </body>
 </html>
