@@ -49,12 +49,12 @@ function assetReady(asset) {
   const meter = boot.querySelector("progress");
   meter.value += 1;
   boot.querySelector("span").textContent =
-    meter.value === 3
+    meter.value === meter.max
       ? "Assembling sculpture…"
-      : "Loading 3D assets · " + meter.value + " of 3";
+      : "Loading 3D assets · " + meter.value + " of " + meter.max;
   return asset;
 }
-import("./machine.js?v=lfm1")
+import("./machine.js?v=core1")
   .then(assetReady)
   .then((m) => m.start($("canvas"), () => progress, assetReady))
   .then((sculpt) => {

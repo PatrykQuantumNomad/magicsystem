@@ -769,3 +769,14 @@ output {
 #explain {
   font-variant-numeric: tabular-nums;
 }
+.work-controls {
+  display: flex;
+  gap: clamp(16px, 2vw, 36px);
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+#disassemble::before {
+  content: "✳";
+  color: var(--orange);
+  margin-right: 0.4em;
+}

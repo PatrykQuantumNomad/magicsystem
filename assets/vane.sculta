@@ -1,0 +1,4 @@
+# A swept iris leaf, machined around its outer pivot.
+profile = 0.09
+def blade(d) = [(2.45+d,0.47),(3.25,0.18+d),(5.32,-1.05+d),(5.86-d,-0.78),(6.02-d,0.48-d),(5.66-d,0.92-d),(4.55,1.09-d),(2.75,1.02-d)]
+vane = loft([(-0.25,blade(profile)),(-0.16,blade(0)),(0.16,blade(0)),(0.25,blade(profile))]) | cut(cyl(0.245,1,at=(5.41,0,0))) | cut([box(0.113,0.59+i*0.10,1,at=(4.02+i*0.235,0.54-i*0.073,0),rot=(0,0,-0.31)) for i in range(4)]) | smooth(26)

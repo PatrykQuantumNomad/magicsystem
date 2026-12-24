@@ -18,10 +18,11 @@ Only the loopback preview probes for the development server. The published site 
 
 ## Rendering and sound
 
-`assets/site.js` handles navigation and requests. `assets/score.js` synthesizes a chapter-specific score, gestures, and a melody from each generated part’s dimensions and position. Sound starts on request and mutes when the tab is hidden. The real-time model in `assets/machine.js` uses Three.js 0.180.0 and GLTFLoader bundled as a local ES module. The flange comes from Sculta. Rebuild it with
+`assets/site.js` handles navigation and requests. `assets/score.js` synthesizes a chapter-specific score, gestures, and a melody from each generated part’s dimensions and position. Sound starts on request and mutes when the tab is hidden. The real-time model in `assets/machine.js` uses Three.js 0.180.0 and GLTFLoader bundled as a local ES module. In Work, drag to rotate, tap to send a pulse through the iris, or choose **Explode core** to separate the mechanism. Reduced motion switches between fixed poses. The twelve iris leaves share a single mesh. Rebuild the two Sculta parts with
 
 ```sh
-npx -y -p sculta-3d@0.4.7 sculta eval assets/ring.sculta --smooth 30 -o assets/ring.glb
+npx -y -p sculta-3d@0.5.0 sculta eval assets/ring.sculta --out assets/ring.glb
+npx -y -p sculta-3d@0.5.0 sculta eval assets/vane.sculta --out assets/vane.glb
 ```
 
 The still fallback is a transparent WebP capture of the opening pose. Font and Three.js licenses live in `assets/vendor`.

@@ -41,7 +41,7 @@ export async function start(canvas, getProgress, assetReady) {
     antialias: true,
   });
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(31, 1, 0.1, 60);
+    camera = new T.PerspectiveCamera(31, 1, 0.1, 240);
   scene.environment = studio(renderer);
   const key = new T.DirectionalLight(0xfff7ed, 2.1);
   key.position.set(-4, 7, 3);
@@ -132,12 +132,15 @@ export async function start(canvas, getProgress, assetReady) {
     x = Math.max(0, Math.min(1, x));
     return x * x * (3 - 2 * x);
   };
-  const [obj, part] = await Promise.all([
+  const [obj, part, vane] = await Promise.all([
     fetch(new URL("./vendor/face.obj", import.meta.url))
       .then((r) => r.text())
       .then(assetReady),
     new T.GLTFLoader()
-      .loadAsync(new URL("./ring.glb", import.meta.url).href)
+      .loadAsync(new URL("./ring.glb?v=2", import.meta.url).href)
+      .then(assetReady),
+    new T.GLTFLoader()
+      .loadAsync(new URL("./vane.glb", import.meta.url).href)
       .then(assetReady),
   ]);
   // Break the canonical mesh into individual porcelain scales, with dark seams beneath.
@@ -246,6 +249,81 @@ export async function start(canvas, getProgress, assetReady) {
     g.scale.setScalar(5.35 + i * 0.79);
     return g;
   });
+  // The Sculta leaf is authored around the optical axis. Move its origin to
+  // the drilled pivot before copying it around the independently driven iris.
+  const rotor = group(armature);
+  const leaf = vane.scene.children[0].geometry;
+  leaf.rotateX(Math.PI / 2);
+  leaf.translate(-5.41, 0, 0);
+  const iris = group(rotor);
+  const leaves = Array.from({ length: 12 }, (_, j) => {
+    const pivot = group(iris);
+    pivot.rotation.z = (j * tau) / 12;
+    const blade = mesh(pivot, leaf, j % 4 === 0 ? orange : white);
+    blade.position.x = 5.41;
+    return blade;
+  });
+  bolts(iris, 12, 5.41, 0.27, 0.21);
+  ring(iris, 5.95, 5.1, -0.38, 0.24, dark);
+  ring(iris, 5.91, 5.84, -0.21, 0.09, hot);
+  const housing = group(rotor);
+  ring(housing, 5.7, 2.15, -0.9, 0.72, rubber, 0.16);
+  ring(housing, 5.85, 5.55, -1.34, 0.25, alloy);
+  ring(housing, 3.18, 2.25, -0.51, 0.35, edge);
+  ring(housing, 2.46, 2.22, -0.21, 0.38, hot);
+  bars(housing, 144, 4.22, -0.47, 2, 0.056, 0.12, alloy);
+  bars(housing, 48, 5.69, -0.98, 0.47, 0.15, 0.82, orange);
+  const lens = group(rotor);
+  mesh(lens, new T.SphereGeometry(2.18, 64, 32), mat(0x190e0a, 0.72, 0.16));
+  ring(lens, 2.16, 2.05, 0.79, 0.16, orange);
+  ring(lens, 1.83, 1.74, 1.34, 0.07, hot);
+  bars(lens, 72, 1.53, 1.69, 0.25, 0.035, 0.04, hot);
+  ring(lens, 1.32, 1.25, 1.81, 0.09, edge);
+  const pupil = mesh(lens, new T.SphereGeometry(0.88, 32, 20), hot, 2.07);
+  mesh(
+    lens,
+    new T.SphereGeometry(0.49, 32, 20),
+    new T.MeshBasicMaterial({ color: 0xfff9da }),
+    2.57,
+  );
+  const halo = document.createElement("canvas");
+  halo.width = halo.height = 128;
+  const ctx = halo.getContext("2d");
+  const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  glow.addColorStop(0, "#ffedba");
+  glow.addColorStop(0.28, "#ff5600ad");
+  glow.addColorStop(1, "#ff420000");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 128, 128);
+  const flare = new T.Sprite(
+    new T.SpriteMaterial({
+      map: new T.CanvasTexture(halo),
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  flare.position.z = 3.1;
+  lens.add(flare);
+  const ripple = mesh(
+    rotor,
+    new T.TorusGeometry(1, 0.006, 6, 128),
+    new T.MeshBasicMaterial({
+      color: 0xff6010,
+      transparent: true,
+      depthWrite: false,
+    }),
+    3.25,
+  );
+  const control = document.querySelector("#disassemble");
+  let opened = false,
+    split = 0;
+  control.hidden = false;
+  control.onclick = () => {
+    opened = !opened;
+    burst = performance.now() / 1000;
+    control.textContent = opened ? "Assemble core" : "Explode core";
+    dirty = true;
+  };
   const N = 3400,
     count = 330;
   const dust = new T.InstancedMesh(
@@ -269,7 +347,7 @@ export async function start(canvas, getProgress, assetReady) {
     words = [],
     sizes = [],
     dna = [],
-    globe = [],
+    streams = [],
     network = [],
     logo = [],
     swirl = [];
@@ -311,7 +389,10 @@ export async function start(canvas, getProgress, assetReady) {
         (Math.floor(cell / width) - (width - 1) / 2) * 1.79 + signed() * spread,
       ),
     );
-    globe.push(d.clone().multiplyScalar(6.6 * (0.76 + 0.24 * rand())));
+    // Six winding streams carry network signals into the optical core.
+    const radius = 2.3 + 5.2 * rand();
+    const angle = (j * tau) / 6 + radius * 0.86 + d.x * 0.075;
+    streams.push(vec(radius * cos(angle), radius * sin(angle), d.z * 0.28));
     const y = signed() * 6.7;
     logo.push(
       vec(((j % 3) - 1) * 6 + signed() * 2.08 + y * 0.39, y, signed() * 1.55),
@@ -418,7 +499,7 @@ export async function start(canvas, getProgress, assetReady) {
     q.applyAxisAngle(vec(0, 1, 0), faceAngle).add(vec(-3.3, -0.55, 0));
   mask.position.set(-3.3, -0.55, 0);
   mask.rotation.y = faceAngle;
-  const shapes = [cloud, network, globe, dna, logo];
+  const shapes = [cloud, network, streams, dna, logo];
   function frame(ms) {
     requestAnimationFrame(frame);
     const step = Math.min(4, (ms - lastTime) * 0.06);
@@ -485,19 +566,72 @@ export async function start(canvas, getProgress, assetReady) {
         attr.array[j] = tiles[j] + offsets[j] * (explode * 2 + kick * 0.23);
       attr.needsUpdate = true;
     }
-    const system = smooth(p - 1) * (1 - smooth(p - 2));
+    const system = smooth(1 - Math.abs(p - 2));
+    // A reversible timeline keeps every part in place on rapid clicks.
+    split = stop
+      ? Number(opened)
+      : Math.max(0, Math.min(1, split + ((opened ? 1 : -1) * step) / 84));
+    const spread = smooth(split);
     armature.visible = system > 0.001;
     armature.scale.setScalar(system);
-    mounts.forEach((m, j) =>
-      m.rotation.set(
-        0.48 + j * 0.95 + sin(time * 0.32 + j) * 0.42,
-        time * (j % 2 ? 0.22 : -0.15) + j * 1.45,
-        0.4 * j + time * 0.16,
-      ),
-    );
+    if (armature.visible) {
+      // A travelling opening pulse, with a longer axial separation on demand.
+      const phase = time * 1.18;
+      const pulse = (0.5 + 0.5 * sin(phase)) ** 5;
+      const shock = Math.max(kick, pulse);
+      const release = (1 - system) * 8 + kick * 1.2;
+      const travel = spread * 5.6 + release;
+      const front = stop ? 1 : Math.min(1, Math.max(0, time - burst) / 1.15);
+      ripple.visible = front < 1;
+      ripple.scale.setScalar(1 + 10 * (1 - (1 - front) ** 2));
+      ripple.material.opacity = (1 - front) ** 2;
+      armature.rotation.y =
+        0.28 + 0.19 * sin(time * 0.47) * (1 - spread) + spread * 0.92;
+      armature.rotation.z = -0.15 - spread * 0.32 + (1 - system) * tau;
+      rotor.rotation.z = 0.18 * time;
+      iris.position.z = 0.3 + travel * 0.74;
+      housing.position.z = -travel * 0.62;
+      housing.rotation.z = -time * 0.52;
+      lens.rotation.z = -time * 0.94;
+      pupil.scale.setScalar(1 + shock * 0.14);
+      flare.scale.setScalar(5 + shock * 3);
+      leaves.forEach((blade, j) => {
+        const wave = (0.5 + 0.5 * sin(phase - (j * tau) / 12)) ** 6;
+        blade.rotation.z = -0.07 - 0.68 * shock - spread * 0.56 - wave * 0.17;
+        blade.rotation.x = 0.12 + wave * 0.28 + spread * 0.38;
+      });
+      mounts.forEach((m, j) => {
+        const direction = j % 2 ? -1 : 1;
+        const tilt = [0.06, 0.87, -0.68][j] + 0.32 * sin(time * 0.62 + j);
+        m.position.z =
+          (release + 5.6 * smooth((split - j * 0.14) / 0.72)) *
+          [1.38, -1.36, -0.24][j];
+        m.rotation.set(
+          tilt * (1 - spread),
+          (0.12 + j * 0.22) * cos(time * 0.49 + j) * (1 - spread),
+          direction * (time * (0.22 + j * 0.12) + travel * 0.42 + shock * 0.32),
+        );
+      });
+    }
     const wave = sin(Math.PI * t) ** 2;
+    const spin = time * 0.42;
+    const cs = cos(spin),
+      sn = sin(spin);
     for (let j = 0; j < N; j++) {
-      const q = current[j].copy(shapes[i][j]).lerp(shapes[i + 1][j], t);
+      const q = current[j];
+      let signal = 0;
+      if (system) {
+        // Rotate the core endpoint only, so chapter transitions remain
+        // continuous even after the page has been open for a long time.
+        const point = streams[j];
+        const r = point.length();
+        signal = (0.5 + 0.5 * cos(1.2 * r + time * 4 + (j % 6))) ** 14;
+        q.set(
+          cs * point.x - sn * point.y,
+          sn * point.x + cs * point.y,
+          point.z + 3.5 + 0.5 * sin(time * 3 + r) + spread * (r - 4),
+        ).lerp(p < 2 ? network[j] : dna[j], 1 - system);
+      } else q.copy(shapes[i][j]).lerp(shapes[i + 1][j], t);
       const drift = (1 - explode) * (0.095 + smooth((q.x - 2) / 7) * 0.58);
       q.x += drift * sin(j + time * 0.6);
       q.y += drift * cos(j * 4 + time * 0.74);
@@ -520,7 +654,11 @@ export async function start(canvas, getProgress, assetReady) {
         swirl[j],
         wave * 0.32 + kick * 0.18 + word * (1 - word) * 1.3,
       );
-      const size = sizes[j] * (1 + kick * 0.6) * (1 - 0.44 * inference);
+      const size =
+        (1 - (0.81 - signal * 0.51) * system) *
+        sizes[j] *
+        (1 + kick * 0.6) *
+        (1 - 0.44 * inference);
       o.rotation.set(j, time * 0.12 + j * 2, j * 0.14);
       put(dust, j, q, size * (1 - word) + word * (0.112 + generated * 0.068));
       if (j < count)
@@ -535,7 +673,8 @@ export async function start(canvas, getProgress, assetReady) {
     }
 
     const edges = inference > 0.5 ? paths : links;
-    const strength = (1 - word) * (1 - smooth(p - 2));
+    const strength =
+      (1 - smooth(system * 1.6)) * (1 - word) * (1 - smooth(p - 2));
     synapses.visible = sparks.visible = nodes.visible = strength > 0.003;
     if (synapses.visible) {
       synapses.material.opacity =
@@ -557,7 +696,11 @@ export async function start(canvas, getProgress, assetReady) {
     }
     for (const m of [dust, nodes, sparks]) m.instanceMatrix.needsUpdate = true;
     camera.position.z =
-      (51 + inference * 6 + system * 4 + wave * 6 + word * 1.6) /
+      (51 +
+        inference * 6 +
+        system * (3 + 12 * spread) +
+        wave * 6 +
+        word * 1.6) /
       Math.min(1, camera.aspect);
     renderer.render(scene, camera);
   }

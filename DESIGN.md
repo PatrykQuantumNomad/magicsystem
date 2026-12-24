@@ -1,6 +1,6 @@
 # Magic System
 
-The homepage is a studio photograph in motion. A ceramic face breaks into a signal network. The same fragments move through five layers, a mechanical gimbal, a double helix, and finally the three strokes of the Magic System mark.
+The homepage is a studio photograph in motion. A ceramic face breaks into a signal network. The same fragments move through five layers, a mechanical iris inside three gimbals, a double helix, and finally the three strokes of the Magic System mark.
 
 ## Composition
 
