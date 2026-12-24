@@ -53,6 +53,11 @@ export async function start(canvas, getProgress, assetReady) {
     return g;
   };
   const root = group(scene);
+  const gallery = canvas.id === "model";
+  if (gallery) {
+    scene.environmentIntensity = 0.65;
+    key.intensity = 1.55;
+  }
   const mat = (color, metalness = 0.8, roughness = 0.28) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
   const dark = mat(0x27282a, 0.77, 0.31),
@@ -227,6 +232,12 @@ export async function start(canvas, getProgress, assetReady) {
     ring(g, 1.55, 1.53, 0, 0.058, edge);
     ring(g, 1.425, 1.397, 0, 0.07, orange);
     bars(g, 120, 1.48, 0.045, 0.048, 0.009, 0.008, alloy);
+    if (gallery && i > 0) {
+      ring(g, 1.47, 1.34, -0.035, 0.115, dark);
+      ring(g, 1.375, 1.345, 0.025, 0.04, edge);
+      bars(g, 72, 1.41, 0.03, 0.055, 0.035, 0.049, alloy);
+      bars(g, 24, 1.41, 0.055, 0.049, 0.023, 0.017, hot);
+    }
     if (i === 0) {
       const flange = part.scene.children[0];
       flange.rotation.x = Math.PI / 2;
@@ -241,7 +252,7 @@ export async function start(canvas, getProgress, assetReady) {
           1.47,
           0.03,
           0.14,
-          j === 0 ? orange : white,
+          j === 0 || (gallery && j === 3) ? orange : white,
           0.018,
           (j * tau) / 6,
           0.82,
@@ -275,6 +286,26 @@ export async function start(canvas, getProgress, assetReady) {
   ring(housing, 2.46, 2.22, -0.21, 0.38, hot);
   bars(housing, 144, 4.22, -0.47, 2, 0.056, 0.12, alloy);
   bars(housing, 48, 5.69, -0.98, 0.47, 0.15, 0.82, orange);
+  if (gallery) {
+    const rimLight = new T.DirectionalLight(0xff9f45, 2.6);
+    rimLight.position.set(5, -2, -3);
+    scene.add(rimLight);
+    const copper = mat(0xb75d2f, 0.87, 0.19);
+    const graphite = mat(0x39332d, 0.7, 0.43);
+    // Stepped recesses between the leaf pivots and the outer bearing.
+    ring(housing, 8.85, 5.2, -1.76, 0.82, rubber, 0.22);
+    ring(housing, 8.82, 8.36, -1.33, 0.3, graphite);
+    ring(housing, 8.49, 8.38, -1.15, 0.16, edge);
+    ring(housing, 7.95, 7.76, -1.22, 0.29, copper);
+    ring(housing, 7.14, 6.86, -1.08, 0.28, edge);
+    ring(housing, 6.77, 5.76, -0.91, 0.56, graphite);
+    ring(housing, 6.14, 6.05, -0.59, 0.15, hot);
+    bars(housing, 84, 7.46, -1.1, 0.53, 0.21, 0.27, copper);
+    bars(housing, 36, 8.14, -1.05, 0.33, 0.13, 0.33, orange);
+    bolts(housing, 24, 6.46, -0.56, 0.15);
+    ring(iris, 5.68, 5.29, -0.08, 0.34, rubber);
+    bars(iris, 72, 5.11, -0.08, 0.36, 0.06, 0.31, copper);
+  }
   const lens = group(rotor);
   mesh(lens, new T.SphereGeometry(2.18, 64, 32), mat(0x190e0a, 0.72, 0.16));
   ring(lens, 2.16, 2.05, 0.79, 0.16, orange);
@@ -506,8 +537,18 @@ export async function start(canvas, getProgress, assetReady) {
     reports = group(exhibits),
     book = group(exhibits);
   const cube = new T.BoxGeometry(1, 1, 1);
+  // Shared chamfered silhouette for machined blocks, report plates and covers.
+  const rounded = new T.BoxGeometry(1, 1, 1, 6, 6, 6);
+  const corners = rounded.attributes.position;
+  for (let i = 0; i < corners.count; i++) {
+    const point = vec().fromBufferAttribute(corners, i);
+    const inner = point.clone().clampScalar(-0.45, 0.45);
+    point.sub(inner).normalize().multiplyScalar(0.05).add(inner);
+    corners.setXYZ(i, point.x, point.y, point.z);
+  }
+  rounded.computeVertexNormals();
   function block(parent, m, x, y, z, w, h, d) {
-    const b = mesh(parent, cube, m);
+    const b = mesh(parent, gallery && w > 1 && h > 1 ? rounded : cube, m);
     b.position.set(x, y, z);
     b.scale.set(w, h, d);
     return b;
@@ -528,6 +569,7 @@ export async function start(canvas, getProgress, assetReady) {
     tower.position.set(a * 2, -4, b * 2);
     block(tower, i % 4 ? alloy : orange, 0, h / 2, 0, 1.55, h, 1.55);
     block(tower, hot, 0, h + 0.09, 0, 1.59, 0.12, 1.59);
+    if (gallery) block(tower, dark, 0, h + 0.21, 0, 1.22, 0.14, 1.22);
     tower.userData.height = h;
     towers.push(tower);
   }
@@ -546,6 +588,10 @@ export async function start(canvas, getProgress, assetReady) {
         0.21,
         0.08,
       );
+    if (gallery) {
+      block(page, edge, 0, 5.2, 0.14, 6.8, 0.15, 0.14);
+      block(page, hot, 2.7, 4, 0.14, 1.2, 0.48, 0.15);
+    }
     return page;
   });
   for (const sign of [-1, 1]) {
@@ -563,6 +609,10 @@ export async function start(canvas, getProgress, assetReady) {
         0.05,
       );
   }
+  if (gallery) {
+    block(book, dark, 0, 0, 0.32, 0.32, 11, 0.32);
+    block(book, orange, 1.42, -3.8, 0.43, 0.62, 4.7, 0.1);
+  }
   const pages = Array.from({ length: 5 }, () => {
     const page = group(book);
     block(page, white, 3.8, 0, 0, 7.6, 10.5, 0.055);
@@ -579,7 +629,39 @@ export async function start(canvas, getProgress, assetReady) {
     block(elbow, hot, -4, 0, 0, 0.4, 0.8, 0.88);
     return elbow;
   });
-  const ignite = spark(root, flare.material.map, logo, () => (dirty = true));
+
+  const ignite = gallery
+    ? () => {}
+    : spark(root, flare.material.map, logo, () => (dirty = true));
+  // Use the same meshes, lighting and camera to make the three exhibit buttons.
+  if (gallery) {
+    const objects = [city, reports, book];
+    const visible = root.children.filter(
+      (node) => node.visible && node !== exhibits,
+    );
+    visible.forEach((node) => (node.visible = false));
+    camera.position.z = 31;
+    camera.aspect = 1.5;
+    camera.updateProjectionMatrix();
+    renderer.setSize(360, 240, false);
+    exhibits.rotation.set(0.39, -0.49, 0.04);
+    document.querySelectorAll("#projects canvas").forEach((thumbnail, i) => {
+      objects.forEach((node, j) => (node.visible = i === j));
+      sheets.forEach((page, k) =>
+        page.position.set((k - 2.5) * 1.1, 0, k - 2.5),
+      );
+      sheets.forEach((page, k) => (page.rotation.z = (2.5 - k) * 0.15));
+      renderer.render(scene, camera);
+      thumbnail.width = 360;
+      thumbnail.height = 240;
+      thumbnail.getContext("2d").drawImage(canvas, 0, 0, 360, 240);
+    });
+    visible.forEach((node) => (node.visible = true));
+    resize();
+    document
+      .querySelector("#restore")
+      .addEventListener("click", () => (dirty = true));
+  }
   let selection = 0,
     zoom = 1;
   document
@@ -754,7 +836,9 @@ export async function start(canvas, getProgress, assetReady) {
       });
       mounts.forEach((m, j) => {
         const direction = j % 2 ? -1 : 1;
-        const tilt = [0.06, 0.87, -0.68][j] + 0.32 * sin(time * 0.62 + j);
+        const tilt = gallery
+          ? [0.06, 0.42, -0.5][j] + 0.24 * sin(time * 0.62 + j)
+          : [0.06, 0.87, -0.68][j] + 0.32 * sin(time * 0.62 + j);
         m.position.z =
           (release + 5.6 * smooth((split - j * 0.14) / 0.72)) *
           [1.38, -1.36, -0.24][j];
@@ -765,7 +849,7 @@ export async function start(canvas, getProgress, assetReady) {
         );
       });
     }
-    dust.visible = awake > 0;
+    dust.visible = !gallery && awake > 0;
     const wave = sin(Math.PI * t) ** 2;
     const spin = time * 0.42;
     const cs = cos(spin),
@@ -856,9 +940,9 @@ export async function start(canvas, getProgress, assetReady) {
     }
     for (const m of [dust, nodes, sparks]) m.instanceMatrix.needsUpdate = true;
     camera.position.z =
-      (51 +
+      ((gallery ? 43 : 51) +
         inference * 6 +
-        system * (3 + 12 * spread) +
+        system * ((gallery ? 0 : 3) + 12 * spread) +
         wave * 4 +
         4 * (1 - awake) -
         10 * sin(Math.PI * awake) ** 2 -

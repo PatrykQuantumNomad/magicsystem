@@ -93,7 +93,7 @@ function assetReady(asset) {
       : "Loading 3D assets · " + meter.value + " of " + meter.max;
   return asset;
 }
-import("./machine.js?v=spark1")
+import("./machine.js?v=gallery2")
   .then(assetReady)
   .then((m) => m.start($("canvas"), () => progress, assetReady))
   .then((sculpt) => {

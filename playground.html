@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magic System — Patryk Golabek, AI Forward Deployed Engineer</title>
+    <meta
+      name="description"
+      content="Patryk Golabek is an AI Forward Deployed Engineer. He embeds with your team, works inside your repos, data and cloud, and ships agents, RAG, evals and AI software factories into production."
+    />
+    <link rel="canonical" href="https://magicsystem.ai/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://magicsystem.ai/" />
+    <meta
+      property="og:title"
+      content="Magic System — AI Forward Deployed Engineer"
+    />
+    <meta
+      property="og:description"
+      content="One senior engineer, forward deployed with your team until your AI is in production."
+    />
+    <meta property="og:image" content="https://magicsystem.ai/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A porcelain face dissolves into a network of orange signals. Intelligence is magic. Engineering makes it work."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080809" />
+    <link rel="stylesheet" href="assets/style.css?v=gallery2" />
+    <script type="module" src="assets/site.js?v=gallery2"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="assets/favicon.svg" alt="" />Back to Magic System</a
+      >
+      <nav>
+        <a href="#work">Work</a><a href="#create">Create</a
+        ><a href="#about">About</a>
+      </nav>
+      <a class="contact" href="mailto:pgolabek@gmail.com">Get in touch　↗</a>
+    </header>
+    <main>
+      <div id="stage">
+        <div id="boot" role="status">
+          <span>Loading studio…</span
+          ><progress max="4" aria-label="Loading site assets"></progress>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+        <canvas id="ink" aria-label="Draw a symbol"></canvas>
+        <button id="trace" hidden>✎　Draw your signal</button>
+      </div>
+      <section id="intro">
+        <div class="copy">
+          <div class="label">The spark</div>
+          <h1>The birth of<br /><em>intelligence</em><b>.</b></h1>
+          <p>
+            Every intelligence begins with a signal.<br />Draw yours, or follow
+            the spark.
+          </p>
+          <a class="button" href="#awake">Begin experience <span>↓</span></a>
+        </div>
+      </section>
+      <section id="awake">
+        <div class="copy">
+          <div class="label">The awakening</div>
+          <h2>Intelligence<br />is <em>magic</em><b>.</b></h2>
+          <p>
+            From a few marks, you see a face. From a few words, a model can
+            build a world.
+          </p>
+          <a class="more" href="#build">Look inside　↓</a>
+        </div>
+      </section>
+      <section id="build">
+        <div class="copy">
+          <div class="label">Inside the machine</div>
+          <h2>Engineering<br />makes it <em>work</em><b>.</b></h2>
+          <p>
+            I connect models to your data, test their answers against real
+            examples, and give people a way to catch mistakes before they
+            matter.
+          </p>
+          <button class="button" id="disassemble" hidden>Explode core</button>
+        </div>
+      </section>
+      <section id="work">
+        <div class="copy">
+          <div class="label">The factory</div>
+          <h2>Selected <em>work</em><b>.</b></h2>
+          <div id="projects">
+            <button>Kubernetes AI assistant</button
+            ><button>Financial data extractor</button
+            ><button>Claude Code Guide</button>
+          </div>
+          <p id="detail" aria-live="polite"></p>
+          <a id="visit" class="more">Open project ↗</a
+          ><button class="more" id="all">All work ＋</button>
+        </div>
+      </section>
+      <section id="create">
+        <div class="copy">
+          <div class="label">The creation</div>
+          <h2>Your <em>turn</em><b>.</b></h2>
+          <p>
+            Describe an object and watch it take shape. Drag to rotate your
+            sculpture.
+          </p>
+          <div class="actions">
+            <button class="button" hidden id="imagine">Create with AI　✳</button
+            ><button id="quick" hidden>Try presets</button>
+          </div>
+          <form hidden id="experiment">
+            <div class="field">
+              <input
+                aria-label="Describe a 3D shape"
+                maxlength="140"
+                placeholder="Enter a word"
+                autocomplete="off"
+                required
+              /><button aria-label="Generate sculpture">→</button
+              ><button type="button" id="reset" aria-label="Close experiment">
+                ×
+              </button>
+            </div>
+            <div class="ideas">
+              <button type="button">Ocean</button
+              ><button type="button">Gravity</button
+              ><button type="button">Life</button
+              ><button type="button">Toronto</button>
+            </div>
+            <output aria-live="polite"
+              >Try a scene above or sculpt your own word.</output
+            >
+          </form>
+          <button id="save" hidden>Save image ↓</button
+          ><button id="share" hidden>Share ↗</button>
+        </div>
+      </section>
+      <section id="about">
+        <div class="copy">
+          <div class="label">The human</div>
+          <h2>Patryk<br /><em>Golabek</em><b>.</b></h2>
+          <p>
+            I’m an AI Forward Deployed Engineer and former CTO in Ontario,
+            Canada. I bring 17+ years of engineering experience to your team,
+            from prototype to production.
+          </p>
+          <a class="button" href="mailto:pgolabek@gmail.com">Get in touch　↗</a>
+          <button id="rates" class="more">Rates ＋</button>
+          <a class="more" href="https://patrykgolabek.dev/about/"
+            >Full background ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <button id="sound" aria-pressed="false">
+        <svg
+          width="25"
+          height="22"
+          viewBox="0 0 25 22"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 9v4m5-8v12m5-16v20m5-14v8m5-6v4" /></svg
+        >Sound off
+      </button>
+      <div class="rail" aria-label="Chapters"></div>
+      <div class="arrows">
+        <button aria-label="Previous chapter">←</button
+        ><button aria-label="Next chapter">→</button>
+      </div>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close work list">×</button>
+      <h3>All work</h3>
+      <ul>
+        <li>
+          <a href="https://patrykgolabek.dev/guides/claude-code/"
+            ><span class="label entry-kind">Guide</span
+            ><span class="entry-name">Claude Code Guide</span
+            ><span class="entry-desc"
+              >14 chapters on building with agentic coding systems</span
+            ></a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/TranslucentComputing/kubert-assistant-lite"
+            ><span class="label entry-kind">Agent</span
+            ><span class="entry-name">kubert-assistant-lite</span
+            ><span class="entry-desc"
+              >Local Kubernetes via kind plus an AI kubectl agent</span
+            ></a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/PatrykQuantumNomad/financial-data-extractor"
+            ><span class="label entry-kind">LLM app</span
+            ><span class="entry-name">financial-data-extractor</span
+            ><span class="entry-desc"
+              >LLM-powered PDF parsing for financial statements, FastAPI +
+              Next.js</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://patrykgolabek.dev/guides/fastapi-production/"
+            ><span class="label entry-kind">Guide</span
+            ><span class="entry-name">FastAPI Production Guide</span
+            ><span class="entry-desc"
+              >13 chapters on production Python services</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://patrykgolabek.dev/ai-landscape/"
+            ><span class="label entry-kind">Explorer</span
+            ><span class="entry-name">AI Landscape Explorer</span
+            ><span class="entry-desc"
+              >A visual map of AI concepts and how they connect</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/PatrykQuantumNomad/pincer-ops"
+            ><span class="label entry-kind">Platform</span
+            ><span class="entry-name">pincer-ops</span
+            ><span class="entry-desc"
+              >GitOps Kubernetes platform: ArgoCD, Envoy Gateway, Sealed
+              Secrets</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/PatrykQuantumNomad/kinder"
+            ><span class="label entry-kind">Platform</span
+            ><span class="entry-name">Kinder</span
+            ><span class="entry-desc"
+              >kind, extended with MetalLB, Envoy Gateway and Headlamp</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="https://patrykgolabek.dev/tools/"
+            ><span class="label entry-kind">Tools</span
+            ><span class="entry-name"
+              >Dockerfile, Compose, K8s &amp; GitHub Actions analyzers</span
+            ><span class="entry-desc"
+              >Client-side validators, e.g. a 52-rule Compose engine</span
+            ></a
+          >
+        </li>
+      </ul>
+      <a href="https://github.com/PatrykQuantumNomad">GitHub ↗</a> ·
+      <a href="https://translucentcomputing.com/blog/">Writing ↗</a> ·
+      <a href="https://youtube.com/@QuantumMentat">YouTube ↗</a> ·
+      <a href="https://x.com/QuantumMentat">X ↗</a>
+    </dialog>
+    <dialog id="setup" aria-labelledby="setup-title">
+      <button id="dismiss" aria-label="Close AI setup">×</button>
+      <div class="label"><i></i>On-device studio</div>
+      <h3 id="setup-title">Create with AI</h3>
+      <p id="explain" role="status"></p>
+      <progress hidden max="1" aria-label="Loading AI model"></progress>
+      <button class="button" id="enable"></button>
+      <button id="cancel-load" hidden>Cancel download</button>
+      <button id="presets">Try presets without AI</button>
+    </dialog>
+    <dialog id="pricing">
+      <form method="dialog"><button aria-label="Close rates">×</button></form>
+      <h3>Rates &amp; availability</h3>
+      <p>
+        CAD $250 an hour with a 20-hour minimum. Monthly retainers are quoted
+        per project. I take on up to 15 hours a week.
+      </p>
+      <a class="button" href="mailto:pgolabek@gmail.com">Get in touch ↗</a>
+    </dialog>
+  </body>
+</html>

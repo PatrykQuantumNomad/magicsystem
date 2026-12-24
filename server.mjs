@@ -79,6 +79,7 @@ const mime = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
   ".glb": "model/gltf-binary",
   ".obj": "text/plain",
   ".txt": "text/plain",
@@ -173,6 +174,7 @@ createServer(async (req, res) => {
   const file = path === "/" ? "/index.html" : path;
   if (
     file !== "/index.html" &&
+    file !== "/playground.html" &&
     !/^\/assets\/(vendor\/)?[\w-]+\.[\w]+$/.test(file)
   )
     return send(404, {});
