@@ -28,9 +28,9 @@
       content="A porcelain face dissolves into a network of orange signals. Intelligence is magic. Engineering makes it work."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#efefeb" />
-    <link rel="stylesheet" href="assets/style.css?v=core1" />
-    <script type="module" src="assets/site.js?v=core1"></script>
+    <meta name="theme-color" content="#080809" />
+    <link rel="stylesheet" href="assets/style.css?v=spark1" />
+    <script type="module" src="assets/site.js?v=spark1"></script>
   </head>
   <body>
     <header>
@@ -38,45 +38,80 @@
         ><img src="assets/favicon.svg" alt="" />Magic System</a
       >
       <nav>
-        <a href="#work">Work</a><a href="#about">About</a
-        ><a href="#rates">Rates</a>
+        <a href="#work">Work</a><a href="#create">Create</a
+        ><a href="#about">About</a>
       </nav>
-      <a class="contact" href="mailto:pgolabek@gmail.com"
-        >Get in touch <span>↗</span></a
-      >
+      <a class="contact" href="mailto:pgolabek@gmail.com">Get in touch　↗</a>
     </header>
     <main>
       <div id="stage">
         <div id="boot" role="status">
-          <span>Loading 3D studio…</span
+          <span>Loading studio…</span
           ><progress max="4" aria-label="Loading site assets"></progress>
         </div>
-        <div class="shadow"></div>
         <canvas aria-hidden="true"></canvas>
+        <canvas id="ink" aria-label="Draw a symbol"></canvas>
+        <button id="trace" hidden>✎　Draw your signal</button>
       </div>
       <section id="intro">
         <div class="copy">
-          <div class="label"><i></i>AI forward deployed engineering</div>
-          <h1>Intelligence<br />is magic<span>.</span></h1>
+          <div class="label">The spark</div>
+          <h1>The birth of<br /><em>intelligence</em><b>.</b></h1>
           <p>
-            <strong>Engineering makes it work.</strong><br />I’m Patryk Golabek.
-            I build AI systems inside your team, from prototype to production.
+            Every intelligence begins with a signal.<br />Draw yours, or follow
+            the spark.
+          </p>
+          <a class="button" href="#awake">Begin experience <span>↓</span></a>
+        </div>
+      </section>
+      <section id="awake">
+        <div class="copy">
+          <div class="label">The awakening</div>
+          <h2>Intelligence<br />is <em>magic</em><b>.</b></h2>
+          <p>
+            From a few marks, you see a face. From a few words, a model can
+            build a world.
+          </p>
+          <a class="more" href="#build">Look inside　↓</a>
+        </div>
+      </section>
+      <section id="build">
+        <div class="copy">
+          <div class="label">Inside the machine</div>
+          <h2>Engineering<br />makes it <em>work</em><b>.</b></h2>
+          <p>
+            I connect models to your data, test their answers against real
+            examples, and give people a way to catch mistakes before they
+            matter.
+          </p>
+          <button class="button" id="disassemble" hidden>Explode core</button>
+        </div>
+      </section>
+      <section id="work">
+        <div class="copy">
+          <div class="label">The factory</div>
+          <h2>Selected <em>work</em><b>.</b></h2>
+          <div id="projects">
+            <button>Kubernetes AI assistant</button
+            ><button>Financial data extractor</button
+            ><button>Claude Code Guide</button>
+          </div>
+          <p id="detail" aria-live="polite"></p>
+          <a id="visit" class="more">Open project ↗</a
+          ><button class="more" id="all">All work ＋</button>
+        </div>
+      </section>
+      <section id="create">
+        <div class="copy">
+          <div class="label">The creation</div>
+          <h2>Your <em>turn</em><b>.</b></h2>
+          <p>
+            Describe an object and watch it take shape. Drag to rotate your
+            sculpture.
           </p>
           <div class="actions">
-            <a class="button" href="#build">Explore <span>↓</span></a>
-            <button id="imagine" hidden>
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                aria-hidden="true"
-              >
-                <path
-                  d="M10 2Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 2M19 0Q19 5 24 5Q19 6 19 10Q18 6 14 5Q18 5 19 0"
-                  fill="#ff5012"
-                /></svg
-              >Create with AI
-            </button>
+            <button class="button" hidden id="imagine">Create with AI　✳</button
+            ><button id="quick" hidden>Try presets</button>
           </div>
           <form hidden id="experiment">
             <div class="field">
@@ -101,79 +136,23 @@
               >Try a scene above or sculpt your own word.</output
             >
           </form>
-        </div>
-      </section>
-      <section id="build">
-        <div class="copy">
-          <div class="label"><i></i>Making connections</div>
-          <h2>From data <br />to decisions</h2>
-          <p>
-            Say your team spends hours reading reports. I connect a model to
-            your documents so it can extract the numbers and point to the page
-            each one came from.
-          </p>
-          <p>
-            We test it against real examples, route uncertain results to a
-            person, and track errors after launch.
-          </p>
-          <a class="more" href="#work">See the work ↓</a>
-        </div>
-      </section>
-      <section id="work">
-        <div class="copy">
-          <div class="label"><i></i>Open source &amp; writing</div>
-          <h2>Selected <br />work</h2>
-          <a
-            class="row"
-            href="https://github.com/TranslucentComputing/kubert-assistant-lite"
-            >Kubernetes AI assistant <span>↗</span></a
-          >
-          <a
-            class="row"
-            href="https://github.com/PatrykQuantumNomad/financial-data-extractor"
-            >Financial data extractor <span>↗</span></a
-          >
-          <a class="row" href="https://patrykgolabek.dev/guides/claude-code/"
-            >Claude Code Guide <span>↗</span></a
-          >
-          <div class="work-controls">
-            <button class="more" id="all">View all work ＋</button>
-            <button class="more" id="disassemble" hidden>Explode core</button>
-          </div>
+          <button id="save" hidden>Save image ↓</button
+          ><button id="share" hidden>Share ↗</button>
         </div>
       </section>
       <section id="about">
         <div class="copy">
-          <div class="label"><i></i>Ontario, Canada</div>
-          <h2>Patryk <br />Golabek</h2>
+          <div class="label">The human</div>
+          <h2>Patryk<br /><em>Golabek</em><b>.</b></h2>
           <p>
-            I’m an AI Forward Deployed Engineer and former CTO with 17+ years in
-            production engineering. I’ve built Kubernetes clusters since before
-            version 1.0.
+            I’m an AI Forward Deployed Engineer and former CTO in Ontario,
+            Canada. I bring 17+ years of engineering experience to your team,
+            from prototype to production.
           </p>
-          <p>
-            I maintain over 20 open-source projects, from AI agents to the
-            platforms they run on.
-          </p>
+          <a class="button" href="mailto:pgolabek@gmail.com">Get in touch　↗</a>
+          <button id="rates" class="more">Rates ＋</button>
           <a class="more" href="https://patrykgolabek.dev/about/"
             >Full background ↗</a
-          >
-        </div>
-      </section>
-      <section id="rates">
-        <div class="copy">
-          <div class="label"><i></i>Rates &amp; availability</div>
-          <h2>Work <br />with me</h2>
-          <p>
-            CAD $350 an hour with a 20-hour minimum. Monthly retainers are
-            quoted per project. I take on up to 15 hours a week.
-          </p>
-          <p>
-            Tell me what’s stuck, what you’re building with, and when you need
-            it running.
-          </p>
-          <a class="button" href="mailto:pgolabek@gmail.com"
-            >pgolabek@gmail.com <span>↗</span></a
           >
         </div>
       </section>
@@ -190,11 +169,7 @@
           <path d="M2 9v4m5-8v12m5-16v20m5-14v8m5-6v4" /></svg
         >Sound off
       </button>
-      <div class="rail">
-        <b>01</b>
-        <div class="track"><div></div></div>
-        05
-      </div>
+      <div class="rail" aria-label="Chapters"></div>
       <div class="arrows">
         <button aria-label="Previous chapter">←</button
         ><button aria-label="Next chapter">→</button>
@@ -296,6 +271,15 @@
       <button class="button" id="enable"></button>
       <button id="cancel-load" hidden>Cancel download</button>
       <button id="presets">Try presets without AI</button>
+    </dialog>
+    <dialog id="pricing">
+      <form method="dialog"><button aria-label="Close rates">×</button></form>
+      <h3>Rates &amp; availability</h3>
+      <p>
+        CAD $350 an hour with a 20-hour minimum. Monthly retainers are quoted
+        per project. I take on up to 15 hours a week.
+      </p>
+      <a class="button" href="mailto:pgolabek@gmail.com">Get in touch ↗</a>
     </dialog>
   </body>
 </html>

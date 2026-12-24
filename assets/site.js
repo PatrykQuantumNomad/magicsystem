@@ -7,11 +7,11 @@ const $ = (s) => document.querySelector(s),
 const [back, next] = document.querySelectorAll(".arrows button");
 let progress = 0,
   chapter = 0;
-const music = score($("#sound"), () => chapter);
+const music = score($("#sound"), () => Math.max(0, chapter - 1));
 function update() {
   let y = scrollY;
   let i = chapters.findLastIndex((c) => c.offsetTop <= y);
-  i = Math.max(0, Math.min(i, 3));
+  i = Math.max(0, Math.min(i, 4));
   progress =
     i +
     Math.max(
@@ -27,16 +27,55 @@ function update() {
   if (chapter !== before) music.arrive(chapter < before);
   chapters.forEach((section, index) => {
     const distance = Math.abs(index - progress);
+    section.inert = index !== chapter;
     section.firstElementChild.style.opacity = Math.max(
       0,
       Math.min(1, 1.35 - distance * 3),
     );
   });
-  $(".rail b").textContent = "0" + (chapter + 1);
-  $(".track div").style.width = (progress + 1) * 20 + "%";
+  document.body.dataset.scene = chapter;
+  steps.forEach((a, i) =>
+    a.setAttribute("aria-current", i === chapter ? "step" : "false"),
+  );
   back.disabled = chapter === 0;
-  next.disabled = chapter === 4;
+  next.disabled = chapter === 5;
 }
+const steps = chapters.map((el, i) => {
+  const link = document.createElement("a");
+  link.href = "#" + el.id;
+  link.textContent = "0" + (i + 1);
+  link.title = el.querySelector(".label").textContent;
+  link.setAttribute("aria-label", link.title);
+  $(".rail").append(link);
+  return link;
+});
+$("#rates").onclick = () => $("#pricing").showModal();
+if (location.hash === "#rates") $("#rates").click();
+const projects = [
+  [
+    "Ask an AI assistant to investigate problems inside a Kubernetes cluster.",
+    "https://github.com/TranslucentComputing/kubert-assistant-lite",
+  ],
+  [
+    "Extract figures from financial reports and trace them back to the source.",
+    "https://github.com/PatrykQuantumNomad/financial-data-extractor",
+  ],
+  [
+    "Explore 14 chapters on building with agentic coding systems.",
+    "https://patrykgolabek.dev/guides/claude-code/",
+  ],
+];
+const choices = [...document.querySelectorAll("#projects button")];
+choices.forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      choices.forEach((c) => c.setAttribute("aria-pressed", c === b));
+      $("#detail").textContent = projects[i][0];
+      $("#visit").href = projects[i][1];
+      document.body.dataset.project = i;
+    }),
+);
+choices[0].click();
 back.onclick = () => chapters[chapter - 1]?.scrollIntoView();
 next.onclick = () => chapters[chapter + 1]?.scrollIntoView();
 addEventListener("scroll", update);
@@ -54,7 +93,7 @@ function assetReady(asset) {
       : "Loading 3D assets · " + meter.value + " of " + meter.max;
   return asset;
 }
-import("./machine.js?v=core1")
+import("./machine.js?v=spark1")
   .then(assetReady)
   .then((m) => m.start($("canvas"), () => progress, assetReady))
   .then((sculpt) => {
@@ -139,7 +178,36 @@ import("./machine.js?v=core1")
       }
       enable.hidden = false;
     }
-    open.hidden = false;
+    open.hidden = $("#quick").hidden = false;
+    $("#quick").onclick = () => enter(false);
+    function capture(share) {
+      sculpt.capture(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], "magic-system.png", {
+          type: "image/png",
+        });
+        if (share && navigator.canShare?.({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file] });
+            return;
+          } catch (e) {
+            if (e.name === "AbortError") return;
+          }
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      });
+    }
+    $("#save").onclick = () => capture(false);
+    $("#share").onclick = () => capture(true);
+    function reveal(text, parts) {
+      sculpt(text, parts);
+      $("#save").hidden = false;
+      $("#share").hidden = !navigator.canShare;
+    }
     open.onclick = async () => {
       if (!generate) {
         generate = await local;
@@ -232,7 +300,7 @@ import("./machine.js?v=core1")
           b.textContent.toLowerCase() === text.toLowerCase(),
         );
       if (!ai) {
-        sculpt(text);
+        reveal(text);
         music.arrive();
         output.textContent = ["ocean", "gravity", "life", "toronto"].includes(
           text.toLowerCase(),
@@ -254,7 +322,7 @@ import("./machine.js?v=core1")
           ),
         );
         if (job.signal.aborted) return;
-        sculpt(text, parts);
+        reveal(text, parts);
         music.reveal(parts.map((part) => part.slice(1)));
         output.textContent =
           "AI sculpture · " + parts.length + " parts · Drag to rotate";
@@ -289,6 +357,7 @@ import("./machine.js?v=core1")
       form.hidden = true;
       actions.hidden = false;
       sculpt("");
+      $("#save").hidden = $("#share").hidden = true;
       input.value = "";
       output.textContent = hint();
       for (const b of ideas) b.removeAttribute("aria-pressed");
@@ -300,6 +369,11 @@ import("./machine.js?v=core1")
   })
   .catch((e) => {
     boot.remove();
+    document.body.classList.add("fallback");
+    $("#create p").textContent =
+      "The sculpture studio needs WebGL. You can still explore the projects and contact Patryk.";
+    $("#intro p").textContent = "Every intelligence begins with a signal.";
+    $("#trace").hidden = true;
     console.warn(e);
     $("canvas").hidden = true;
     $("canvas").style.display = "none";

@@ -1,3 +1,4 @@
+import { spark } from "./spark.js";
 import { sample } from "./geometry.js";
 import * as T from "./vendor/three.js";
 const tau = Math.PI * 2;
@@ -210,13 +211,14 @@ export async function start(canvas, getProgress, assetReady) {
   mesh(mask, geometry, ceramic);
   const under = mesh(mask, geometry, mat(0x272523, 0.3, 0.6));
   under.scale.setScalar(0.984);
+  const eyes = [];
   for (const sign of [-1, 1]) {
     const eye = mesh(mask, new T.SphereGeometry(1.42, 24, 16), dark);
     eye.position.set(sign * 3.15, 3.13, -0.145);
     const iris = mesh(mask, new T.SphereGeometry(0.29, 16, 12), hot);
     iris.position.copy(eye.position);
     iris.position.z += 1.26;
-    iris.scale.y = 0.72;
+    eyes.push({ iris, eye });
   }
   const armature = group(root);
   const mounts = Array.from({ length: 3 }, (_, i) => {
@@ -499,22 +501,118 @@ export async function start(canvas, getProgress, assetReady) {
     q.applyAxisAngle(vec(0, 1, 0), faceAngle).add(vec(-3.3, -0.55, 0));
   mask.position.set(-3.3, -0.55, 0);
   mask.rotation.y = faceAngle;
+  const exhibits = group(root);
+  const city = group(exhibits),
+    reports = group(exhibits),
+    book = group(exhibits);
+  const cube = new T.BoxGeometry(1, 1, 1);
+  function block(parent, m, x, y, z, w, h, d) {
+    const b = mesh(parent, cube, m);
+    b.position.set(x, y, z);
+    b.scale.set(w, h, d);
+    return b;
+  }
+  block(city, dark, 0, -4.4, 0, 13, 0.55, 13);
+  const towers = [];
+  const floors = new T.InstancedMesh(cube, dark, 36 * 8);
+  const band = new T.Object3D();
+  city.add(floors);
+  floors.frustumCulled = false;
+  for (let i = 0; i < 36; i++) {
+    const a = (i % 6) - 2.5,
+      b = Math.floor(i / 6) - 2.5,
+      h =
+        2 +
+        11 * Math.exp(-0.29 * (a * a + b * b)) * (0.6 + 0.4 * Math.cos(i * 18));
+    const tower = group(city);
+    tower.position.set(a * 2, -4, b * 2);
+    block(tower, i % 4 ? alloy : orange, 0, h / 2, 0, 1.55, h, 1.55);
+    block(tower, hot, 0, h + 0.09, 0, 1.59, 0.12, 1.59);
+    tower.userData.height = h;
+    towers.push(tower);
+  }
+  const sheets = Array.from({ length: 6 }, (_, j) => {
+    const page = group(reports);
+    block(page, j === 5 ? white : dark, 0, 0, 0, 9, 12, 0.13);
+    block(page, orange, -2, 4, 0.1, 3, 0.5, 0.1);
+    for (let k = 0; k < 9; k++)
+      block(
+        page,
+        k % 3 ? alloy : orange,
+        0,
+        2.8 - k * 0.85,
+        0.1,
+        7 - (k % 3),
+        0.21,
+        0.08,
+      );
+    return page;
+  });
+  for (const sign of [-1, 1]) {
+    block(book, orange, sign * 4, 0, -0.36, 8, 11, 0.4);
+    block(book, white, sign * 4, 0, 0, 7.6, 10.6, 0.5);
+    for (let j = 0; j < 12; j++)
+      block(
+        book,
+        j % 5 ? dark : orange,
+        sign * 4,
+        4 - j * 0.7,
+        0.3,
+        5.3 + cos(j * 12),
+        0.15,
+        0.05,
+      );
+  }
+  const pages = Array.from({ length: 5 }, () => {
+    const page = group(book);
+    block(page, white, 3.8, 0, 0, 7.6, 10.5, 0.055);
+    return page;
+  });
+  const tools = group(root);
+  const arms = Array.from({ length: 3 }, (_, j) => {
+    const joint = group(tools);
+    joint.rotation.z = (tau * j) / 3;
+    const elbow = group(joint);
+    elbow.position.x = 10;
+    block(elbow, alloy, -2, 0, 0, 4, 0.6, 0.65);
+    mesh(elbow, new T.SphereGeometry(0.75, 16, 12), orange);
+    block(elbow, hot, -4, 0, 0, 0.4, 0.8, 0.88);
+    return elbow;
+  });
+  const ignite = spark(root, flare.material.map, logo, () => (dirty = true));
+  let selection = 0,
+    zoom = 1;
+  document
+    .querySelector("#projects")
+    .addEventListener("click", () => (dirty = true));
+  reduced.onchange = () => (dirty = true);
   const shapes = [cloud, network, streams, dna, logo];
   function frame(ms) {
     requestAnimationFrame(frame);
     const step = Math.min(4, (ms - lastTime) * 0.06);
     lastTime = ms;
     const stop = reduced.matches;
-    const target = document.body.classList.contains("loading-model")
-      ? 1
-      : getProgress();
-    const p = stop
+    const target = getProgress();
+    const chapter = stop
       ? Math.round(target)
-      : previous < 0
+      : previous < 0 || Math.abs(previous - target) < 0.0001
         ? target
         : previous + (target - previous) * (1 - 0.84 ** step);
-    if (stop && !dirty && previous === p && !drag && !turn) return;
-    previous = p;
+    const p = Math.max(0, chapter - 1);
+    const awake = smooth(chapter);
+    if (stop && !dirty && previous === chapter && !drag && !turn) return;
+    if (chapter === 0 && previous === 0 && !dirty && !drag && !turn) {
+      ignite(
+        stop ? 0 : ms / 1000,
+        0,
+        stop ? 0 : Math.max(0, 1 - (ms / 1000 - burst)),
+      );
+      root.rotation.y = 0.25 * x;
+      root.rotation.x = 0.2 * y;
+      renderer.render(scene, camera);
+      return;
+    }
+    previous = chapter;
     dirty = false;
     const time = stop ? 0 : ms / 1000;
     const i = Math.min(3, Math.floor(p)),
@@ -522,8 +620,8 @@ export async function start(canvas, getProgress, assetReady) {
     const aim = form ? 1 : 0;
     mix = stop ? aim : mix + (aim - mix) * (1 - 0.926 ** step);
     if (Math.abs(mix - aim) < 0.001) mix = aim;
-    transition = stop ? 1 : Math.min(1, transition + 0.034 * step);
-    const word = mix * (1 - smooth(p));
+    transition = stop ? 1 : Math.min(1, transition + 0.014 * step);
+    const word = mix * smooth(1 - Math.abs(p - 3));
     const generated = form === "AI" ? word : 0;
     const explode = Math.max(smooth(p), word);
     if (tint !== generated) {
@@ -534,13 +632,13 @@ export async function start(canvas, getProgress, assetReady) {
           originalColors[j] + (generatedColors[j] - originalColors[j]) * tint;
       dust.instanceColor.needsUpdate = true;
     }
-    const inference = 1 - smooth(Math.abs(p - 1));
+    const inference = smooth(1 - Math.abs(p - 0.5) * 2);
     const kick = stop
       ? 0
       : Math.sin(Math.PI * Math.min(1, Math.max(0, time - burst) / 1.15)) ** 2;
     px += (x - px) * 0.06;
     py += (y - py) * 0.06;
-    if (!drag) turn *= stop ? 0 : 0.94 ** step;
+    if (!drag) turn = stop || Math.abs(turn) < 0.0001 ? 0 : turn * 0.94 ** step;
 
     root.rotation.set(
       (stop ? 0 : py * 0.25) + 0.23 * sin(p * 2.2),
@@ -558,15 +656,69 @@ export async function start(canvas, getProgress, assetReady) {
       "YXZ",
     );
     root.position.y = 0.17 * sin(time * 1.2);
-    mask.visible = explode < 0.999;
+    ignite(time, awake, kick);
+    for (const { eye, iris } of eyes) {
+      iris.position.x = eye.position.x + px * 0.62;
+      iris.position.y = eye.position.y - py * 0.55;
+      iris.scale.y = 0.84 * smooth((awake - 0.6) * 2.5);
+    }
+    mask.visible = awake > 0.001 && explode < 0.999;
     if (mask.visible) {
-      mask.scale.setScalar(1 - explode);
+      mask.scale.setScalar(awake * (1 - explode));
       const attr = geometry.attributes.position;
       for (let j = 0; j < tiles.length; j++)
         attr.array[j] = tiles[j] + offsets[j] * (explode * 2 + kick * 0.23);
       attr.needsUpdate = true;
     }
-    const system = smooth(1 - Math.abs(p - 2));
+    const system = smooth(1 - Math.abs(p - 1));
+    const factory = smooth(1 - Math.abs(p - 2));
+    const creating = smooth(1 - Math.abs(p - 3));
+    const selected = Number(document.body.dataset.project);
+    if (selected !== selection) {
+      selection = selected;
+      zoom = 0;
+    }
+    zoom = stop ? 1 : Math.min(1, zoom + 0.025 * step);
+    exhibits.visible = factory > 0.001;
+    if (exhibits.visible) {
+      exhibits.scale.setScalar(factory * (0.6 + 0.4 * smooth(zoom)));
+      exhibits.rotation.set(
+        0.31 + 0.1 * sin(time),
+        -0.5 + 0.28 * sin(time * 0.53) + 1.4 * (1 - smooth(zoom)),
+        0.06,
+      );
+      city.visible = selection === 0;
+      reports.visible = selection === 1;
+      book.visible = selection === 2;
+      if (city.visible) {
+        towers.forEach((a, j) => {
+          a.scale.y = 0.91 + 0.09 * sin(time * 2 + j);
+          const height = a.userData.height * a.scale.y;
+          band.scale.set(1.57, 0.065, 1.57);
+          for (let k = 0; k < 8; k++) {
+            band.position.copy(a.position);
+            band.position.y += (height * (k + 1)) / 9;
+            band.updateMatrix();
+            floors.setMatrixAt(j * 8 + k, band.matrix);
+          }
+        });
+        floors.instanceMatrix.needsUpdate = true;
+      }
+      sheets.forEach((a, j) => {
+        a.position.set((j - 2.5) * 1.1, 0.6 * sin(time + j), j - 2.5);
+        a.rotation.z = (2.5 - j) * 0.09;
+      });
+      pages.forEach(
+        (a, j) =>
+          (a.rotation.y = -Math.PI * smooth((time * 0.25 + j * 0.08) % 1)),
+      );
+    }
+    tools.visible = creating > 0.01 && word > 0.001 && transition < 1;
+    tools.scale.setScalar(
+      creating * smooth(transition * 5) * smooth((1 - transition) * 5),
+    );
+    tools.rotation.z = time;
+    arms.forEach((arm, j) => (arm.rotation.z = sin(time * 5 + j) * 0.8));
     // A reversible timeline keeps every part in place on rapid clicks.
     split = stop
       ? Number(opened)
@@ -613,6 +765,7 @@ export async function start(canvas, getProgress, assetReady) {
         );
       });
     }
+    dust.visible = awake > 0;
     const wave = sin(Math.PI * t) ** 2;
     const spin = time * 0.42;
     const cs = cos(spin),
@@ -630,7 +783,8 @@ export async function start(canvas, getProgress, assetReady) {
           cs * point.x - sn * point.y,
           sn * point.x + cs * point.y,
           point.z + 3.5 + 0.5 * sin(time * 3 + r) + spread * (r - 4),
-        ).lerp(p < 2 ? network[j] : dna[j], 1 - system);
+        ).lerp(p < 1 ? cloud[j] : streams[j], 1 - system);
+        if (inference) q.lerp(network[j], inference);
       } else q.copy(shapes[i][j]).lerp(shapes[i + 1][j], t);
       const drift = (1 - explode) * (0.095 + smooth((q.x - 2) / 7) * 0.58);
       q.x += drift * sin(j + time * 0.6);
@@ -660,7 +814,14 @@ export async function start(canvas, getProgress, assetReady) {
         (1 + kick * 0.6) *
         (1 - 0.44 * inference);
       o.rotation.set(j, time * 0.12 + j * 2, j * 0.14);
-      put(dust, j, q, size * (1 - word) + word * (0.112 + generated * 0.068));
+      put(
+        dust,
+        j,
+        q,
+        awake *
+          ((1 - 0.87 * factory) * size * (1 - word) +
+            word * (0.112 + generated * 0.068)),
+      );
       if (j < count)
         put(
           nodes,
@@ -673,8 +834,7 @@ export async function start(canvas, getProgress, assetReady) {
     }
 
     const edges = inference > 0.5 ? paths : links;
-    const strength =
-      (1 - smooth(system * 1.6)) * (1 - word) * (1 - smooth(p - 2));
+    const strength = awake * Math.max(inference, 1 - smooth(p * 2));
     synapses.visible = sparks.visible = nodes.visible = strength > 0.003;
     if (synapses.visible) {
       synapses.material.opacity =
@@ -699,7 +859,10 @@ export async function start(canvas, getProgress, assetReady) {
       (51 +
         inference * 6 +
         system * (3 + 12 * spread) +
-        wave * 6 +
+        wave * 4 +
+        4 * (1 - awake) -
+        10 * sin(Math.PI * awake) ** 2 -
+        6 * (1 - smooth(zoom)) * factory +
         word * 1.6) /
       Math.min(1, camera.aspect);
     renderer.render(scene, camera);
@@ -707,8 +870,8 @@ export async function start(canvas, getProgress, assetReady) {
   const axis = vec(0, 1, 0),
     horizontal = vec(1, 0, 0);
   frame(0);
-  return (text, parts) => {
-    transition = form && text ? 0 : 1;
+  const generate = (text, parts) => {
+    transition = text ? 0 : 1;
     if (!transition) from.forEach((q, j) => q.copy(current[j]));
     form = parts ? "AI" : text.toLowerCase();
     dirty = true;
@@ -719,6 +882,18 @@ export async function start(canvas, getProgress, assetReady) {
       });
     else if (form) sculpt(form, words, rand);
   };
+  generate.capture = (callback) => {
+    renderer.render(scene, camera);
+    const photo = document.createElement("canvas");
+    photo.width = canvas.width;
+    photo.height = canvas.height;
+    const ctx = photo.getContext("2d");
+    ctx.fillStyle = "#110c09";
+    ctx.fillRect(0, 0, photo.width, photo.height);
+    ctx.drawImage(canvas, 0, 0);
+    photo.toBlob(callback);
+  };
+  return generate;
 }
 // Sample parametric scenes or the filled pixels of a typeset word.
 function sculpt(text, points, random) {

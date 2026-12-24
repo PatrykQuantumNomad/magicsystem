@@ -1,15 +1,15 @@
-# Magic System
+# The birth of intelligence
 
-The homepage is a studio photograph in motion. A ceramic face breaks into a signal network. The same fragments move through five layers, a mechanical iris inside three gimbals, a double helix, and finally the three strokes of the Magic System mark.
+Six scroll chapters move from a spark to the person behind Magic System. The optional drawing stays in memory for this visit and becomes the final particle sculpture. Visitors who skip it see the three strokes of the brand.
 
 ## Composition
 
-Use one viewport per chapter. Place the copy on the left and the object over a soft shadow to the right. On portrait phones, put the sculpture above the copy. Keep contact and chapter controls within reach throughout. The work index uses a native dialog.
+Keep the copy on the left and the sculpture to the right, above the copy on portrait phones. Maintain direct access to the chapter rail and contact link. The work index, pricing and AI setup use native dialogs.
 
 ## Type and color
 
-Set large, tightly spaced Inter headlines in #171816. Use IBM Plex Mono for instrument labels and counters. Reserve #ff5012 for the mark, progress, and physical accents. Use #efefeb as the base studio color. Keep text dark on light surfaces.
+Inter headlines with italic serif emphasis sit on near-black. Mono labels, incandescent orange actions and warm porcelain connect the page to the 3D materials.
 
-## Movement
+## Motion
 
-Native scroll selects each chapter. Interpolate the camera distance, orientation, and particle positions together. Dragging turns the assembly temporarily. Reduced motion uses discrete views with no idle movement. Sound starts only on request. Preserve a still image for clients without WebGL.
+Native scroll drives a reversible camera path. Reduced motion selects discrete scenes and static project views. Drawing and model downloads require explicit action. Preserve a still fallback for clients without WebGL.
